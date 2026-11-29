@@ -104,7 +104,7 @@ Electrical measurements were made with an INA226 current and power monitor place
 > **Note.** The files have 1000 rows per second, but the INA226 delivers a new reading
 > only about 835 times per second (one every ~1.2 ms); the rows in between repeat the
 > previous value. `shunt_raw`, `bus_raw` and `curr_raw` are therefore valid only for
-> components below about 418 Hz. The accelerometer channels are updated in every row.
+> components below about 418 Hz.
 
 ![INA226 current sensor](images/INA226.png)
 
