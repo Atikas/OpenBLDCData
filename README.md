@@ -212,8 +212,8 @@ following MUT health states. Per-state file counts and sizes are available in
 The number `<id>` immediately following the `<state>` label encodes both the 
 motor unit and the experiment number.
 The first digit(s) indicate the motor unit, and the last digit indicates the
-experiment number with same conditions. For example, `10` means motor 2, 
-experiment 1; `25` means motor 3, experiment 6. The fault conditions were kept 
+experiment number with same conditions. For example, `10` means motor 1, 
+experiment 1; `25` means motor 2, experiment 6. The fault conditions were kept 
 identical across motor units `1`, `2`, and `3`.
 The same faulty 608ZZ front bearing, the same faulty 606ZZ rear bearing, and the
 same 2.5° angular misalignment setup were used for each motor.
