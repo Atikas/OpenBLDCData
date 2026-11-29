@@ -99,6 +99,12 @@ Electrical measurements were made with an INA226 current and power monitor place
 | Bus-voltage conversion time | 588 µs |
 | Shunt-voltage conversion time | 588 µs |
 | Operating mode | Continuous shunt- and bus-voltage conversion |
+| Effective update rate | about 835 Hz |
+
+> **Note.** The files have 1000 rows per second, but the INA226 delivers a new reading
+> only about 835 times per second (one every ~1.2 ms); the rows in between repeat the
+> previous value. `shunt_raw`, `bus_raw` and `curr_raw` are therefore valid only for
+> components below about 418 Hz. The accelerometer channels are updated in every row.
 
 ![INA226 current sensor](images/INA226.png)
 
@@ -154,6 +160,20 @@ parameters:
 | No-load speed | 3800 +/- 10% rpm |
 | Resistance per phase | 1.02 +/- 10% Ohms |
 | Inductance per phase | 2.61 +/- 20% mH |
+
+### Bearing Geometry
+
+| Parameter | Front bearing (608ZZ) | Rear bearing (606ZZ) |
+| --- | --- | --- |
+| Bore × outer diameter × width | 8 × 22 × 7 mm | 6 × 17 × 6 mm |
+| Number of balls (counted on the opened bearing) | 7 | 7 |
+| Ball diameter (measured with a caliper) | 3.95 mm | 3.16 mm |
+| Nearest standard ball size | 3.969 mm (5/32 in) | 3.175 mm (1/8 in) |
+| Pitch diameter (not measured, mean of bore and outer diameter) | 15.0 mm | 11.5 mm |
+
+The characteristic bearing frequencies that follow from this geometry are
+evaluated in
+[`Limitations/BearingFrequencies.ipynb`](Limitations/BearingFrequencies.ipynb).
 
 ### Faults
 
