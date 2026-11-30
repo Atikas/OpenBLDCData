@@ -53,9 +53,13 @@ This section describes the microcontroller and sensors used to collect vibration
 
 ![Data-acquisition component diagram](images/aparatus_diagram.png)
 
+The recordings were collected with two versions of the acquisition firmware.
+Settings marked `v1` and `v2` below refer to these versions, which are described
+in [Acquisition Firmware Versions](#acquisition-firmware-versions).
+
 #### Microcontroller
 
-Data acquisition was performed using a [Waveshare RP2350-LCD-0.96](https://www.waveshare.com/rp2350-lcd-0.96.htm), a Pico-compatible board based on the Raspberry Pi RP2350A. It has a 0.96-inch 160 × 80 IPS LCD, 26 GPIO pins, and SPI, I²C, UART, and 12-bit ADC interfaces for the test-bench sensors. The LCD was not needed for data acquisition, but it was useful during setup and experiments. The device produces a small sampling-time jitter. See [`sampling_validation.ipynb`](src/sampling_validation.ipynb) for a detailed validation of the sampling intervals.
+Data acquisition was performed using a [Waveshare RP2350-LCD-0.96](https://www.waveshare.com/rp2350-lcd-0.96.htm), a Pico-compatible board based on the Raspberry Pi RP2350A. It has a 0.96-inch 160 × 80 IPS LCD, 26 GPIO pins, and SPI, I²C, UART, and 12-bit ADC interfaces for the test-bench sensors. The LCD was not needed for data acquisition, but it was useful during setup and experiments. While the LCD mode is switched on, the firmware does not stream data over USB. The device produces a small sampling-time jitter. See [`sampling_validation.ipynb`](src/sampling_validation.ipynb) for a detailed validation of the sampling intervals of firmware v1 recordings.
 
 ![Waveshare RP2350-LCD-0.96 data-acquisition device](images/RP2350.png)
 
@@ -70,14 +74,16 @@ The active firmware settings and key ADXL355 characteristics from the [ADXL354/A
 | Parameter | Value | Source |
 | --- | --- | --- |
 | Measurement range | ±4 g | Firmware setting |
-| Output data rate | 2 kHz | Firmware setting |
-| Low-pass filter corner frequency | 500 Hz | Firmware setting |
+| Output data rate | v1: 2 kHz; v2: 4 kHz | Firmware setting |
+| Low-pass filter corner frequency | v1: 500 Hz; v2: 1 kHz | Firmware setting |
 | High-pass filter | Disabled | Firmware setting |
 | Acceleration output | 20-bit signed raw values | Firmware setting |
 | Sensor mode | Measurement mode | Firmware setting |
-| SPI bus | 4-wire SPI, Mode 0, 600 kHz | Firmware setting |
-| SPI chip-select pins | GPIO 17 for one sensor and GPIO 20 for the other | Firmware setting |
-| Data-ready handling | `DATA_RDY` status bit is polled with an 800 µs timeout | Firmware setting |
+| SPI bus | 4-wire SPI, Mode 0; v1: 600 kHz; v2: 7.5 MHz | Firmware setting |
+| SPI chip-select pins | GPIO 17 for the rear-bearing sensor and GPIO 20 for the front-bearing sensor | Firmware setting |
+| Synchronization | v1: none (internal synchronization); v2: external synchronization with interpolation filter and internal clock (`EXT_SYNC = 10`, `EXT_CLK = 0`) | Firmware setting |
+| `SYNC` signal (v2 only) | 4 kHz, 10 µs pulse from RP2350 GPIO 22 to the `DRDY` pins of both sensors | Firmware setting |
+| Data-ready handling | v1: `DATA_RDY` status bit is polled with an 800 µs timeout; v2: `DATA_RDY` is routed to `INT1` (GPIO 26 for the rear-bearing sensor, GPIO 27 for the front-bearing sensor), and the falling edge on GPIO 26 triggers the read of both sensors | Firmware setting |
 | Sensitivity at the configured ±4 g range | 128,000 LSB/g typical, or 7.8 µg/LSB | Data sheet |
 | ADC resolution | 20 bits | Data sheet |
 | Noise spectral density | 22.5 µg/√Hz at ±2 g; 25 µg/√Hz at ±8 g. The data sheet does not specify a separate typical value for ±4 g. | Data sheet |
@@ -86,19 +92,36 @@ The active firmware settings and key ADXL355 characteristics from the [ADXL354/A
 | Operating temperature range | −40°C to +125°C | Data sheet |
 | Typical current in measurement mode | 200 µA with the internal LDO enabled | Data sheet |
 
+In firmware v2 both accelerometers produce each sample for the same `SYNC`
+edge, so the two sensors can be compared sample by sample. According to the
+data sheet, the interpolation filter used in this mode increases the group
+delay and the attenuation near the band edge compared with internally
+synchronized operation. The delay is the same for both sensors.
+
 #### INA226 Current Sensor
 
 Electrical measurements were made with an INA226 current and power monitor placed before the BLDC motor driver. It records the shunt voltage, bus voltage, and current. The INA226 is connected to the RP2350 through I²C0 at address `0x40` and a bus speed of 400 kHz.
 
-| Parameter | Set value |
-| --- | --- |
-| Shunt resistor | 2 mΩ (`R002`) |
-| Maximum expected current | 10 A |
-| Current scale | 305.18 µA/LSB |
-| Averaging | 1 sample |
-| Bus-voltage conversion time | 588 µs |
-| Shunt-voltage conversion time | 588 µs |
-| Operating mode | Continuous shunt- and bus-voltage conversion |
+| Parameter | Firmware v1 | Firmware v2 |
+| --- | --- | --- |
+| Shunt resistor | 2 mΩ (`R002`) | 10 mΩ (`R010`) |
+| Shunt-voltage scale (`shunt_raw`) | 2.5 µV/LSB = 1.25 mA/LSB | 2.5 µV/LSB = 0.25 mA/LSB |
+| Current scale (`curr_raw`) | 305.18 µA/LSB | 305.18 µA/LSB |
+| Bus-voltage scale (`bus_raw`) | 1.25 mV/LSB | 1.25 mV/LSB |
+| Calibration register | 8388 | 1678 |
+| Measurable current range | ±41 A | ±8.19 A |
+| Averaging | 1 sample | 1 sample |
+| Bus-voltage conversion time | 588 µs | 140 µs |
+| Shunt-voltage conversion time | 588 µs | 204 µs |
+| Operating mode | Continuous shunt- and bus-voltage conversion | Continuous shunt- and bus-voltage conversion |
+| New conversion result | Every 1.18 ms (about 850 Hz) | Every 344 µs (about 2900 Hz) |
+| Register read-out | All three registers are read in every 1 ms cycle | The three registers are read in turn in the background, each about 2000 times per second |
+
+In both versions the INA226 runs on its own clock and is not synchronized with
+the accelerometers. Its values are therefore repeated in consecutive CSV rows:
+in firmware v2 each register is refreshed about 2000 times per second while
+rows are written at 4 kHz, and the shunt-voltage, current, and bus-voltage
+values in one row are read at slightly different times.
 
 ![INA226 current sensor](images/INA226.png)
 
@@ -211,6 +234,12 @@ same 2.5° angular misalignment setup were used for each motor.
 Motor index `0` is reserved exclusively for demagnetisation experiments and is 
 not used for any other state.
 
+Recordings whose `<id>` ends in `2` or `3` were collected with acquisition
+firmware v2 (4 kHz record rate, synchronized accelerometers, 10 mΩ current
+shunt). All other recordings were collected with firmware v1 (1 kHz record
+rate). See [Acquisition Firmware Versions](#acquisition-firmware-versions)
+before combining recordings from both versions.
+
 The `<speed>rpm` field indicates the approximate MUT speed setpoint. The
 main dataset covers operating speeds of 500, 1000, and 1500 rpm. Additional
 recordings at 2000, 2500, and 3000 rpm are provided as supplementary data and
@@ -261,15 +290,48 @@ Each CSV file uses the following columns:
 
 | Column | Description |
 | --- | --- |
-| `t_us` | Sample timestamp in microseconds. |
+| `t_us` | Sample timestamp in microseconds. Firmware v1: time of the 1 kHz timer tick that started the read. Firmware v2: time of the data-ready edge of the rear-bearing accelerometer; the nominal period is exactly 250 µs and the recorded values scatter around it by about ±10 µs. |
 | `ax`, `ay`, `az` | ADXL355 vibration sensor axes measured on the front bearing ring, bearing type 608ZZ 8x22x7. |
 | `ax1`, `ay1`, `az1` | ADXL355 vibration sensor axes measured on the rear bearing ring, bearing type 606ZZ 6x17x6. |
-| `shunt_raw` | Raw INA226 shunt-voltage reading from the current sensor placed before the BLDC motor driver. |
-| `bus_raw` | Raw INA226 bus-voltage reading from the current sensor placed before the BLDC motor driver. |
-| `curr_raw` | Raw INA226 current reading from the current sensor placed before the BLDC motor driver. |
+| `shunt_raw` | Raw INA226 shunt-voltage reading from the current sensor placed before the BLDC motor driver, 2.5 µV/LSB. Current in mA: `shunt_raw × 1.25` for firmware v1 (2 mΩ shunt), `shunt_raw × 0.25` for firmware v2 (10 mΩ shunt). |
+| `bus_raw` | Raw INA226 bus-voltage reading from the current sensor placed before the BLDC motor driver, 1.25 mV/LSB. |
+| `curr_raw` | Raw INA226 current reading from the current sensor placed before the BLDC motor driver, 305.18 µA/LSB in both firmware versions. |
 | `pg_rpm` | Square-wave pulse signal from the BLD10LR motor driver PG (pulse generator) output, used as a tachometer signal. Logic levels: 0/1. Six pulses correspond to one full mechanical revolution. |
-| `seq` | Sample sequence counter. |
+| `seq` | Sample sequence counter (16-bit, wraps at 65535). Firmware v1 counts timer ticks; firmware v2 counts accelerometer data-ready events. A gap in `seq` indicates lost samples. |
 | `dt` | Time difference between samples; use this together with `t_us` to account for the small sampling-time jitter. |
+
+## Acquisition Firmware Versions
+
+The recordings were collected with two versions of the acquisition firmware.
+The version is identified by the last digit of the `<id>` field in the file
+name (see [Data Files](#data-files)):
+
+| Firmware | Recordings |
+| --- | --- |
+| v1 | All other recordings, for example `healthy10`, `healthy11`, `healthy15` |
+| v2 | `<id>` ends in `2` or `3`, for example `healthy12`, `healthy23` |
+
+Firmware v2 was introduced to synchronize the two accelerometers, to widen the
+usable vibration bandwidth, and to improve the current measurement. The main
+differences are summarized below; the sensor sections give the details.
+
+| Property | Firmware v1 | Firmware v2 |
+| --- | --- | --- |
+| Record rate | 1 kHz | 4 kHz |
+| Sample trigger | RP2350 timer | ADXL355 data-ready signal (`INT1`) |
+| Accelerometer synchronization | None. Each sensor runs on its internal clock and is read one after the other | Both sensors are locked to a common 4 kHz `SYNC` pulse generated by the RP2350 |
+| Time offset between the two accelerometers | Varies during a recording, up to about 250 µs observed | Constant, within about 16 µs |
+| ADXL355 output data rate / low-pass corner | 2 kHz / 500 Hz | 4 kHz / 1 kHz |
+| ADXL355 SPI clock | 600 kHz | 7.5 MHz |
+| `t_us` | Time of the timer tick | Time of the data-ready edge of the rear-bearing sensor |
+| INA226 shunt resistor | 2 mΩ | 10 mΩ |
+| INA226 conversion time (bus + shunt) | 588 µs + 588 µs | 140 µs + 204 µs |
+| INA226 update rate per register | About 850 Hz | About 2000 Hz |
+
+The two versions produce the same CSV columns, but the recordings are not
+directly comparable sample by sample: the record rate, the vibration bandwidth,
+and the scale of `shunt_raw` are different. Firmware v2 files are about four
+times larger for the same duration.
 
 ## License
 
