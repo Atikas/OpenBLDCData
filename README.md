@@ -105,6 +105,7 @@ Electrical measurements were made with an INA226 current and power monitor place
 | Parameter | Firmware v1 | Firmware v2 |
 | --- | --- | --- |
 | Shunt resistor | 2 mΩ (`R002`) | 10 mΩ (`R010`) |
+| Maximum expected current | 10 A | 10 A |
 | Shunt-voltage scale (`shunt_raw`) | 2.5 µV/LSB = 1.25 mA/LSB | 2.5 µV/LSB = 0.25 mA/LSB |
 | Current scale (`curr_raw`) | 305.18 µA/LSB | 305.18 µA/LSB |
 | Bus-voltage scale (`bus_raw`) | 1.25 mV/LSB | 1.25 mV/LSB |
@@ -114,14 +115,15 @@ Electrical measurements were made with an INA226 current and power monitor place
 | Bus-voltage conversion time | 588 µs | 140 µs |
 | Shunt-voltage conversion time | 588 µs | 204 µs |
 | Operating mode | Continuous shunt- and bus-voltage conversion | Continuous shunt- and bus-voltage conversion |
-| New conversion result | Every 1.18 ms (about 850 Hz) | Every 344 µs (about 2900 Hz) |
-| Register read-out | All three registers are read in every 1 ms cycle | The three registers are read in turn in the background, each about 2000 times per second |
+| Register read-out | All three registers are read in every 1 ms cycle | The three registers are read in turn in the background |
+| Effective update rate | about 835 Hz | about 2000 Hz |
 
-In both versions the INA226 runs on its own clock and is not synchronized with
-the accelerometers. Its values are therefore repeated in consecutive CSV rows:
-in firmware v2 each register is refreshed about 2000 times per second while
-rows are written at 4 kHz, and the shunt-voltage, current, and bus-voltage
-values in one row are read at slightly different times.
+> **Note.** Firmware v1 files have 1000 rows per second, but the INA226 delivers a new reading
+> only about 835 times per second (one every ~1.2 ms); the rows in between repeat the
+> previous value. `shunt_raw`, `bus_raw` and `curr_raw` are therefore valid only for
+> components below about 418 Hz. Firmware v2 files have 4000 rows per second and each
+> INA226 register is refreshed about 2000 times per second (one reading every ~0.5 ms),
+> so these columns are valid for components below about 1000 Hz.
 
 ![INA226 current sensor](images/INA226.png)
 
@@ -178,14 +180,37 @@ parameters:
 | Resistance per phase | 1.02 +/- 10% Ohms |
 | Inductance per phase | 2.61 +/- 20% mH |
 
+### Bearing Geometry
+
+| Parameter | Front bearing (608ZZ) | Rear bearing (606ZZ) |
+| --- | --- | --- |
+| Bore × outer diameter × width | 8 × 22 × 7 mm | 6 × 17 × 6 mm |
+| Number of balls (counted on the opened bearing) | 7 | 7 |
+| Ball diameter (measured with a caliper) | 3.95 mm | 3.16 mm |
+| Nearest standard ball size | 3.969 mm (5/32 in) | 3.175 mm (1/8 in) |
+| Pitch diameter (not measured, mean of bore and outer diameter) | 15.0 mm | 11.5 mm |
+
+The characteristic bearing frequencies that follow from this geometry are
+evaluated in
+[`Limitations/BearingFrequencies.ipynb`](Limitations/BearingFrequencies.ipynb).
+
+### Faults
 
 #### Front bearing fault
 
-608ZZ ball
+The front bearing is a 608ZZ (8 × 22 × 7 mm) deep-groove ball bearing. A rolling-element fault was introduced by grinding the surface of one of the seven 3.969 mm balls. This produces repeated impacts at twice the ball-spin frequency (2 × BSF). Fault validation is documented in [`src/bearing_fault_validation.ipynb`](src/bearing_fault_validation.ipynb).
+
+![Front bearing 608ZZ — ball defect](images/bearing_front_ball.jpg)
+
+An outer-race fault condition is also being prepared (WIP).
+
+![Front bearing 608ZZ — outer race](images/bearing_front_outher.jpg)
 
 #### Rear bearing fault
 
-606ZZ ball
+The rear bearing is a 606ZZ (6 × 17 × 6 mm) deep-groove ball bearing. A rolling-element fault was introduced by grinding the surface of one of the balls.
+
+![Rear bearing 606ZZ — ball defect](images/bearing_rear_ball.jpg)
 
 #### Shaft misalignment
 
@@ -226,8 +251,8 @@ following MUT health states. Per-state file counts and sizes are available in
 The number `<id>` immediately following the `<state>` label encodes both the 
 motor unit and the experiment number.
 The first digit(s) indicate the motor unit, and the last digit indicates the
-experiment number with same conditions. For example, `10` means motor 2, 
-experiment 1; `25` means motor 3, experiment 6. The fault conditions were kept 
+experiment number with same conditions. For example, `10` means motor 1, 
+experiment 1; `25` means motor 2, experiment 6. The fault conditions were kept 
 identical across motor units `1`, `2`, and `3`.
 The same faulty 608ZZ front bearing, the same faulty 606ZZ rear bearing, and the
 same 2.5° angular misalignment setup were used for each motor.
@@ -326,7 +351,7 @@ differences are summarized below; the sensor sections give the details.
 | `t_us` | Time of the timer tick | Time of the data-ready edge of the rear-bearing sensor |
 | INA226 shunt resistor | 2 mΩ | 10 mΩ |
 | INA226 conversion time (bus + shunt) | 588 µs + 588 µs | 140 µs + 204 µs |
-| INA226 update rate per register | About 850 Hz | About 2000 Hz |
+| INA226 effective update rate | About 835 Hz | About 2000 Hz |
 
 The two versions produce the same CSV columns, but the recordings are not
 directly comparable sample by sample: the record rate, the vibration bandwidth,
