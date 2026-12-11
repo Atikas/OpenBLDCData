@@ -227,13 +227,14 @@ CSV files are stored in the `data/` directory.
 Most file names follow this structure:
 
 ```text
-analize_<state><id>[_quality]_<speed>rpm_<load-current>mA_<power-source>.csv
+analize_<state><id>[_quality]_<speed>rpm_<load-current>mA[_<direction>][_<rotor-start>]_<power-source>.csv
 ```
 
-Example:
+Examples:
 
 ```text
 analize_healthy16_ENV_1000rpm_64mA_bat.csv
+analize_healthy12_500rpm_38mA_cw_rs_mait.csv
 ```
 
 The `<state>` field identifies the MUT health state. The dataset covers the
@@ -284,6 +285,34 @@ The current value in each file name corresponds to the approximate motor load:
 | ~50% | 64 mA |
 | ~75% | 96 mA |
 | ~100% | 128 mA |
+
+In a recording made while the speed or the load changes, the corresponding
+field gives the start and end values instead of one value. These recordings
+are described in [Speed and Load Ramps](#speed-and-load-ramps).
+
+| Field | Meaning | Example |
+| --- | --- | --- |
+| `var<start>to<end>rpm` | The speed setpoint changes from `<start>` to `<end>` rpm during the recording. | `analize_healthy12_var500to3000rpm_38mA_cw_rs_mait.csv` |
+| `var<start>to<end>mA` | The load current changes from `<start>` to `<end>` mA during the recording. | `analize_healthy12_1000rpm_var19to128mA_cw_rs_mait.csv` |
+
+The optional `<direction>` field indicates the direction of rotation. It is
+described in [Direction of Rotation](#direction-of-rotation).
+
+| `<direction>` value | Meaning |
+| --- | --- |
+| `cw` | Forward rotation. |
+| `ccw` | Reverse rotation. |
+| No field | Recorded before this field was introduced; forward rotation, as for `cw`. |
+
+The optional `<rotor-start>` field indicates whether the recording starts at
+the reference rotor position. It is described in
+[Rotor-Synchronized Recording Start](#rotor-synchronized-recording-start).
+
+| `<rotor-start>` value | Meaning |
+| --- | --- |
+| `rs` | Rotor synchronized: the recording starts at the reference rotor position. |
+| `rn` | Rotor not synchronized: the recording starts at an arbitrary rotor position. |
+| No field | Recorded before this field was introduced; the recording starts at an arbitrary rotor position, as for `rn`. |
 
 The `<power-source>` suffix identifies the motor power source:
 
@@ -357,6 +386,107 @@ The two versions produce the same CSV columns, but the recordings are not
 directly comparable sample by sample: the record rate, the vibration bandwidth,
 and the scale of `shunt_raw` are different. Firmware v2 files are about four
 times larger for the same duration.
+
+### Rotor-Synchronized Recording Start
+
+The recording software used with firmware v2 can start every recording at the
+same rotor position. This is a property of the recording software, not of the
+firmware, so it is marked separately in the file name by the `<rotor-start>`
+field (see [Data Files](#data-files)) and not by the `<id>` field. The CSV
+columns and their meaning are the same for `rs`, `rn`, and unmarked files.
+
+The rotor position is taken from the `pg_rpm` signal. The software counts the
+rising edges of this signal continuously, and six rising edges correspond to
+one mechanical revolution. An `rs` recording starts with the sample in which a
+rising edge appears, and only every sixth rising edge is used as a start
+point, so all `rs` recordings of one measurement session start at the same
+rotor angle. In an automatic series of
+recordings the software waits for this position after the speed and the load
+have settled.
+
+Three limitations apply:
+
+- The PG output has no index pulse, so the reference position is relative. It
+  is the same for all recordings of one continuous measurement session, but it
+  is a different, unknown angle after the acquisition device is reconnected.
+  `rs` recordings from different sessions are therefore not aligned to each
+  other.
+- The reference position is the same only for recordings made in one direction
+  of rotation. The edge counter does not follow a reversal of the motor, so
+  `cw` and `ccw` recordings are not aligned to each other, even within one
+  session.
+- The six PG pulses of a revolution cannot be told apart, so the position is
+  known only while no sample is lost. If samples are lost during an automatic
+  series, the software stops the series instead of recording with an unknown
+  position.
+
+With the same software the length of a constant-speed recording is set as a
+number of rotor revolutions counted on the `pg_rpm` signal (1000 by default)
+and not as a time. The duration of such a recording therefore depends on the
+speed, for example about 120 s at 500 rpm and about 20 s at 3000 rpm. Only the
+start of the recording is aligned to the rotor position; the recording ends
+shortly after the last counted revolution.
+
+### Direction of Rotation
+
+The recording software can run the motor in both directions. The direction is
+selected with the run command of the motor driver, which is sent over RS-485:
+`cw` is the driver's forward command and `ccw` is its reverse command. The
+direction is given by the `<direction>` field of the file name (see
+[Data Files](#data-files)). Recordings without this field were made with the
+forward command and correspond to `cw`.
+
+The direction cannot be read from the recorded signals alone. The `pg_rpm`
+signal is a single pulse train with six pulses per revolution in both
+directions, so the file name is the only record of the direction.
+
+In an automatic series with both directions, all selected recordings are made
+first in the `cw` direction and then repeated in the `ccw` direction. Before
+the reversal the motor is stopped, the standstill is confirmed by the driver,
+and the brake is switched off. The motor is then started in the other
+direction, and the load and speed are set and allowed to settle again before
+the next recording starts.
+
+### Speed and Load Ramps
+
+Besides recordings at a constant speed and load, the recording software can
+record a ramp, in which either the speed or the load changes during the
+recording. Ramps are marked in the file name by a `var<start>to<end>` field
+(see [Data Files](#data-files)). The CSV columns are the same as in the other
+recordings.
+
+| Ramp | Changing quantity | Constant quantity | Values used |
+| --- | --- | --- | --- |
+| Speed ramp | Speed setpoint | Load current | 500 → 3000 rpm and 3000 → 500 rpm |
+| Load ramp | Load current of the brake | Speed setpoint | 19 → 128 mA and 128 → 19 mA |
+
+A ramp is linear in time, and an increasing ramp and the corresponding
+decreasing ramp have the same length. The length is set through the same
+revolution setting as for constant-speed recordings, at 60 s per 1000
+revolutions: 60 s with the default setting of 1000, 30 s with 500. A ramp is
+controlled by time and not by a revolution count, so the number of revolutions
+in the file differs from the setting. A 500 → 3000 rpm ramp of 60 s, for
+example, contains about 1750 revolutions.
+
+The ramp is produced in steps:
+
+- **Speed ramp.** The recording starts after the start speed has settled. A new
+  speed setpoint is then sent to the driver about once per second, which is
+  about 42 rpm per step for a 500 → 3000 rpm ramp of 60 s. The driver follows
+  each new setpoint with its own acceleration, so the actual speed is smoother
+  than the setpoint. It should be calculated from the `pg_rpm` signal.
+- **Load ramp.** The recording starts after the start current and the speed
+  have settled. The brake current is then changed in steps of 1 mA, which is
+  the resolution of the brake power supply.
+
+After the last step the software waits for up to 3 s until the driver reports
+the end speed, or the power supply reports the end current, and then stops the
+recording. A ramp recording is therefore slightly longer than its nominal
+length and ends with a short part at the end value. The setpoint itself is not
+recorded in the file.
+
+With rotor synchronization (`rs`), a ramp starts at the reference rotor
+position like any other recording.
 
 ## License
 
