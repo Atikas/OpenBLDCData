@@ -257,8 +257,6 @@ experiment 1; `25` means motor 2, experiment 6. The fault conditions were kept
 identical across motor units `1`, `2`, and `3`.
 The same faulty 608ZZ front bearing, the same faulty 606ZZ rear bearing, and the
 same 2.5° angular misalignment setup were used for each motor.
-Motor index `0` is reserved exclusively for demagnetisation experiments and is 
-not used for any other state.
 
 Recordings whose `<id>` ends in `2` or `3` were collected with acquisition
 firmware v2 (4 kHz record rate, synchronized accelerometers, 10 mΩ current
