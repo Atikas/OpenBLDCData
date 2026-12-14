@@ -67,6 +67,13 @@ Data acquisition was performed using a [Waveshare RP2350-LCD-0.96](https://www.w
 
 Vibration was measured with two [ADXL355](<adxl354_adxl355.pdf>) three-axis MEMS accelerometers. One sensor was mounted on the front bearing ring and the other on the rear bearing ring. Both sensors were connected to the RP2350 through SPI. 
 
+Recordings made from 14 December 2026 include a third ADXL355, mounted on the
+test-bench structure and not on the motor. It records the vibration of the
+bench itself, so that vibration transmitted through the bench can be told apart
+from vibration measured at the bearings. It shares the SPI bus and the `SYNC`
+signal with the two bearing sensors and uses the same settings; see
+[Test-Bench Accelerometer and Sensor Temperature](#test-bench-accelerometer-and-sensor-temperature).
+
 ![ADXL355 accelerometer](images/ADXL355.png)
 
 The active firmware settings and key ADXL355 characteristics from the [ADXL354/ADXL355 data sheet](<adxl354_adxl355.pdf>) are listed below.
@@ -80,10 +87,10 @@ The active firmware settings and key ADXL355 characteristics from the [ADXL354/A
 | Acceleration output | 20-bit signed raw values | Firmware setting |
 | Sensor mode | Measurement mode | Firmware setting |
 | SPI bus | 4-wire SPI, Mode 0; v1: 600 kHz; v2: 7.5 MHz | Firmware setting |
-| SPI chip-select pins | GPIO 17 for the rear-bearing sensor and GPIO 20 for the front-bearing sensor | Firmware setting |
+| SPI chip-select pins | GPIO 17 for the rear-bearing sensor, GPIO 20 for the front-bearing sensor, and GPIO 21 for the test-bench sensor | Firmware setting |
 | Synchronization | v1: none (internal synchronization); v2: external synchronization with interpolation filter and internal clock (`EXT_SYNC = 10`, `EXT_CLK = 0`) | Firmware setting |
-| `SYNC` signal (v2 only) | 4 kHz, 10 µs pulse from RP2350 GPIO 22 to the `DRDY` pins of both sensors | Firmware setting |
-| Data-ready handling | v1: `DATA_RDY` status bit is polled with an 800 µs timeout; v2: `DATA_RDY` is routed to `INT1` (GPIO 26 for the rear-bearing sensor, GPIO 27 for the front-bearing sensor), and the falling edge on GPIO 26 triggers the read of both sensors | Firmware setting |
+| `SYNC` signal (v2 only) | 4 kHz, 10 µs pulse from RP2350 GPIO 22 to the `DRDY` pins of all sensors | Firmware setting |
+| Data-ready handling | v1: `DATA_RDY` status bit is polled with an 800 µs timeout; v2: `DATA_RDY` is routed to `INT1` (GPIO 26 for the rear-bearing sensor, GPIO 27 for the front-bearing sensor, GPIO 28 for the test-bench sensor), and the falling edge on GPIO 26 triggers the read of all sensors | Firmware setting |
 | Sensitivity at the configured ±4 g range | 128,000 LSB/g typical, or 7.8 µg/LSB | Data sheet |
 | ADC resolution | 20 bits | Data sheet |
 | Noise spectral density | 22.5 µg/√Hz at ±2 g; 25 µg/√Hz at ±8 g. The data sheet does not specify a separate typical value for ±4 g. | Data sheet |
@@ -96,7 +103,8 @@ In firmware v2 both accelerometers produce each sample for the same `SYNC`
 edge, so the two sensors can be compared sample by sample. According to the
 data sheet, the interpolation filter used in this mode increases the group
 delay and the attenuation near the band edge compared with internally
-synchronized operation. The delay is the same for both sensors.
+synchronized operation. The delay is the same for both sensors. The same
+applies to the test-bench sensor in the recordings that include it.
 
 #### INA226 Current Sensor
 
@@ -345,6 +353,7 @@ Each CSV file uses the following columns:
 | `t_us` | Sample timestamp in microseconds. Firmware v1: time of the 1 kHz timer tick that started the read. Firmware v2: time of the data-ready edge of the rear-bearing accelerometer; the nominal period is exactly 250 µs and the recorded values scatter around it by about ±10 µs. |
 | `ax`, `ay`, `az` | ADXL355 vibration sensor axes measured on the front bearing ring, bearing type 608ZZ 8x22x7. |
 | `ax1`, `ay1`, `az1` | ADXL355 vibration sensor axes measured on the rear bearing ring, bearing type 606ZZ 6x17x6. |
+| `ax2`, `ay2`, `az2` | ADXL355 vibration sensor axes measured on the test-bench structure. Present only in recordings made with the third accelerometer; see [Test-Bench Accelerometer and Sensor Temperature](#test-bench-accelerometer-and-sensor-temperature). |
 | `shunt_raw` | Raw INA226 shunt-voltage reading from the current sensor placed before the BLDC motor driver, 2.5 µV/LSB. Current in mA: `shunt_raw × 1.25` for firmware v1 (2 mΩ shunt), `shunt_raw × 0.25` for firmware v2 (10 mΩ shunt). |
 | `bus_raw` | Raw INA226 bus-voltage reading from the current sensor placed before the BLDC motor driver, 1.25 mV/LSB. |
 | `curr_raw` | Raw INA226 current reading from the current sensor placed before the BLDC motor driver, 305.18 µA/LSB in both firmware versions. |
@@ -384,6 +393,42 @@ The two versions produce the same CSV columns, but the recordings are not
 directly comparable sample by sample: the record rate, the vibration bandwidth,
 and the scale of `shunt_raw` are different. Firmware v2 files are about four
 times larger for the same duration.
+
+### Test-Bench Accelerometer and Sensor Temperature
+
+Recordings made from 14 December 2026 were collected with an extended
+firmware v2 that reads a third ADXL355 and reports the temperature of all
+three sensors. The `<id>` rule above is unchanged; these recordings are
+identified by the `ax2`, `ay2`, `az2` columns and by a companion temperature
+file. All other columns keep their meaning, so these files can be used
+together with earlier firmware v2 files by ignoring the additional columns.
+
+The third sensor is configured exactly like the two bearing sensors (±4 g,
+4 kHz output data rate, external synchronization with interpolation filter) and
+is locked to the same `SYNC` pulse, so its samples belong to the same instants
+as the samples of the bearing sensors. Its chip select is GPIO 21 and its
+`INT1` output is connected to GPIO 28.
+
+Each such recording has a companion file with the same name and the suffix
+`_temperature`, for example
+`analize_healthy22_500rpm_19mA_cw_rs_mait_temperature.csv`. It holds one row
+per second:
+
+| Column | Description |
+| --- | --- |
+| `t_us` | Timestamp in microseconds on the same time base as the main CSV file; the value equals the `t_us` of the sample with which the temperature was read. |
+| `adxl_cs17_temp_c` | Temperature of the rear-bearing ADXL355 in °C. |
+| `adxl_cs20_temp_c` | Temperature of the front-bearing ADXL355 in °C. |
+| `adxl_cs21_temp_c` | Temperature of the test-bench ADXL355 in °C. |
+
+The values come from the internal 12-bit temperature sensor of each ADXL355,
+which is read in the same SPI transfer as the acceleration. They are converted
+with the nominal slope of −9.05 LSB/°C and a per-sensor offset from a
+single-point calibration on 14 December 2026, when the bench was idle at an
+ambient temperature of 24 °C. The slope was not calibrated, and the bearing
+sensors may have been slightly warmer than ambient during the calibration.
+The values are therefore best used to follow temperature changes during and
+between recordings; the absolute temperature is only approximate.
 
 ### Rotor-Synchronized Recording Start
 
