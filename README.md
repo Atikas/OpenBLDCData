@@ -227,38 +227,6 @@ offset between the motor shaft and the coupled load shaft.
 
 ![Shaft misalignment](images/misalignment.jpg)
 
-#### Load-brake bearing (test-bench fault)
-
-This state is not a fault of the MUT. The motors in these recordings are
-healthy; the degraded part is a bearing of the load brake that the MUT drives.
-The condition was not introduced on purpose. It was found on 2026-12-17, when
-the brake bearing was replaced and the vibration level dropped, and the
-recordings made before the replacement were relabelled from `healthy` to
-`brakebearing`.
-
-The defect itself was not characterized: the kind of damage and the time at
-which it developed are not known. What is known is the difference between
-motor 2 measured before (`brakebearing22`) and after (`healthy23`) the
-replacement, in the 30 constant-speed clockwise recordings with rotor-synchronized start:
-
-- The vibration RMS with the old bearing was about twice as high (median
-  ratio 1.7 at the rear bearing sensor, 1.9 at the front bearing sensor, 2.1
-  at the test-bench sensor).
-- The largest difference is in the 800–1300 Hz band (8–13 dB); below 60 Hz
-  and, at the motor sensors, above 1300 Hz the spectra are about the same.
-- The drive current with the old bearing was lower, by 13–24 % at the 19 mA
-  load setting and by about 4 % at 128 mA. The new bearing adds friction that
-  does not depend on the brake load, so the same load setting means a slightly
-  different real load before and after the replacement.
-
-The brake was taken apart for the replacement, so a small change of the
-coupling alignment cannot be separated from the effect of the bearing.
-
-The `brakebearing` recordings cover motor units 0, 1, 2 and 3 (`brakebearing02`,
-`brakebearing12`, `brakebearing22`, `brakebearing32`), each in both directions
-and with both rotor-start modes. Constant-speed recordings span 600 revolutions
-and ramp recordings about 60 s.
-
 
 ### Data Files
 
@@ -274,7 +242,7 @@ Examples:
 
 ```text
 analize_healthy16_ENV_1000rpm_64mA_bat.csv
-analize_healthy23_500rpm_38mA_cw_rs_mait.csv
+analize_healthy33_500rpm_38mA_cw_rs_mait.csv
 ```
 
 The `<state>` field identifies the MUT health state. The dataset covers the
@@ -288,7 +256,7 @@ following MUT health states. Per-state file counts and sizes are available in
 | rear_ball | 100% | Fault condition associated with the rear bearing. |
 | misalignment | 100% | Fault condition associated with shaft misalignment. |
 | demag | WIP | Fault condition associated with weakened motor magnets. |
-| brakebearing | 100% | Healthy MUT driving a load brake with a degraded bearing (test-bench fault, see [Faults](#faults)). |
+| brakebearing | 100% | Healthy MUT recorded while the load brake had a degraded bearing. |
 
 The number `<id>` immediately following the `<state>` label encodes both the 
 motor unit and the experiment number.
@@ -331,8 +299,8 @@ are described in [Speed and Load Ramps](#speed-and-load-ramps).
 
 | Field | Meaning | Example |
 | --- | --- | --- |
-| `var<start>to<end>rpm` | The speed setpoint changes from `<start>` to `<end>` rpm during the recording. | `analize_healthy23_var500to3000rpm_38mA_cw_rs_mait.csv` |
-| `var<start>to<end>mA` | The load current changes from `<start>` to `<end>` mA during the recording. | `analize_healthy23_1000rpm_var19to128mA_cw_rs_mait.csv` |
+| `var<start>to<end>rpm` | The speed setpoint changes from `<start>` to `<end>` rpm during the recording. | `analize_healthy33_var500to3000rpm_38mA_cw_rs_mait.csv` |
+| `var<start>to<end>mA` | The load current changes from `<start>` to `<end>` mA during the recording. | `analize_healthy33_1000rpm_var19to128mA_cw_rs_mait.csv` |
 
 The optional `<direction>` field indicates the direction of rotation. It is
 described in [Direction of Rotation](#direction-of-rotation).
@@ -403,7 +371,7 @@ name (see [Data Files](#data-files)):
 | Firmware | Recordings |
 | --- | --- |
 | v1 | All other recordings, for example `healthy10`, `healthy11`, `healthy15` |
-| v2 | `<id>` ends in `2` or `3`, for example `brakebearing12`, `healthy23` |
+| v2 | `<id>` ends in `2` or `3`, for example `brakebearing12`, `healthy33` |
 
 Firmware v2 was introduced to synchronize the two accelerometers, to widen the
 usable vibration bandwidth, and to improve the current measurement. The main
@@ -444,7 +412,7 @@ as the samples of the bearing sensors. Its chip select is GPIO 21 and its
 
 Each such recording has a companion file with the same name and the suffix
 `_temperature`, for example
-`analize_healthy23_500rpm_19mA_cw_rs_mait_temperature.csv`. It holds one row
+`analize_healthy33_500rpm_19mA_cw_rs_mait_temperature.csv`. It holds one row
 per second:
 
 | Column | Description |
