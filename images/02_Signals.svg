@@ -1,0 +1,334 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="420mm" height="297mm" viewBox="0 0 1680 1188"><title>ACQUISITION CIRCUIT  /  SIGNALS</title>
+<g id="Drawing_frame">
+<rect x="0" y="0" width="1680" height="1188" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<rect x="30" y="30" width="1620" height="1128" rx="0" fill="#FFFFFF" stroke="#122F44" stroke-width="1.8"/>
+<polyline points="232.5,30 232.5,39" stroke="#486175" stroke-width="1.2" stroke-dasharray="none" fill="none"/>
+<polyline points="232.5,1158 232.5,1149" stroke="#486175" stroke-width="1.2" stroke-dasharray="none" fill="none"/>
+<polyline points="435.0,30 435.0,39" stroke="#486175" stroke-width="1.2" stroke-dasharray="none" fill="none"/>
+<polyline points="435.0,1158 435.0,1149" stroke="#486175" stroke-width="1.2" stroke-dasharray="none" fill="none"/>
+<polyline points="637.5,30 637.5,39" stroke="#486175" stroke-width="1.2" stroke-dasharray="none" fill="none"/>
+<polyline points="637.5,1158 637.5,1149" stroke="#486175" stroke-width="1.2" stroke-dasharray="none" fill="none"/>
+<polyline points="840.0,30 840.0,39" stroke="#486175" stroke-width="1.2" stroke-dasharray="none" fill="none"/>
+<polyline points="840.0,1158 840.0,1149" stroke="#486175" stroke-width="1.2" stroke-dasharray="none" fill="none"/>
+<polyline points="1042.5,30 1042.5,39" stroke="#486175" stroke-width="1.2" stroke-dasharray="none" fill="none"/>
+<polyline points="1042.5,1158 1042.5,1149" stroke="#486175" stroke-width="1.2" stroke-dasharray="none" fill="none"/>
+<polyline points="1245.0,30 1245.0,39" stroke="#486175" stroke-width="1.2" stroke-dasharray="none" fill="none"/>
+<polyline points="1245.0,1158 1245.0,1149" stroke="#486175" stroke-width="1.2" stroke-dasharray="none" fill="none"/>
+<polyline points="1447.5,30 1447.5,39" stroke="#486175" stroke-width="1.2" stroke-dasharray="none" fill="none"/>
+<polyline points="1447.5,1158 1447.5,1149" stroke="#486175" stroke-width="1.2" stroke-dasharray="none" fill="none"/>
+<polyline points="30,204 39,204" stroke="#486175" stroke-width="1.2" stroke-dasharray="none" fill="none"/>
+<polyline points="1650,204 1641,204" stroke="#486175" stroke-width="1.2" stroke-dasharray="none" fill="none"/>
+<polyline points="30,378 39,378" stroke="#486175" stroke-width="1.2" stroke-dasharray="none" fill="none"/>
+<polyline points="1650,378 1641,378" stroke="#486175" stroke-width="1.2" stroke-dasharray="none" fill="none"/>
+<polyline points="30,552 39,552" stroke="#486175" stroke-width="1.2" stroke-dasharray="none" fill="none"/>
+<polyline points="1650,552 1641,552" stroke="#486175" stroke-width="1.2" stroke-dasharray="none" fill="none"/>
+<polyline points="30,726 39,726" stroke="#486175" stroke-width="1.2" stroke-dasharray="none" fill="none"/>
+<polyline points="1650,726 1641,726" stroke="#486175" stroke-width="1.2" stroke-dasharray="none" fill="none"/>
+<polyline points="30,900 39,900" stroke="#486175" stroke-width="1.2" stroke-dasharray="none" fill="none"/>
+<polyline points="1650,900 1641,900" stroke="#486175" stroke-width="1.2" stroke-dasharray="none" fill="none"/>
+<polyline points="30,1074 39,1074" stroke="#486175" stroke-width="1.2" stroke-dasharray="none" fill="none"/>
+<polyline points="1650,1074 1641,1074" stroke="#486175" stroke-width="1.2" stroke-dasharray="none" fill="none"/>
+<polyline points="30,1066 1650,1066" stroke="#122F44" stroke-width="1.8" stroke-dasharray="none" fill="none"/>
+<polyline points="490,1066 490,1158" stroke="#122F44" stroke-width="1.6" stroke-dasharray="none" fill="none"/>
+<polyline points="1180,1066 1180,1158" stroke="#122F44" stroke-width="1.6" stroke-dasharray="none" fill="none"/>
+<polyline points="1470,1066 1470,1158" stroke="#122F44" stroke-width="1.6" stroke-dasharray="none" fill="none"/>
+<rect x="31" y="1067" width="102" height="90" rx="0" fill="#122F44" stroke="none" stroke-width="1"/>
+<text x="82" y="1129" font-family="Consolas,monospace" font-weight="700" font-size="48" fill="#FFFFFF" text-anchor="middle">02</text>
+<text x="153" y="1095" font-family="Consolas,monospace" font-weight="700" font-size="15.5" fill="#486175" text-anchor="start">PROJECT</text>
+<text x="153" y="1133" font-family="Segoe UI,Arial,sans-serif" font-weight="700" font-size="26" fill="#122F44" text-anchor="start">BLDC TEST BENCH</text>
+<text x="514" y="1095" font-family="Consolas,monospace" font-weight="700" font-size="15.5" fill="#486175" text-anchor="start">DRAWING</text>
+<text x="514" y="1133" font-family="Segoe UI,Arial,sans-serif" font-weight="700" font-size="26" fill="#122F44" text-anchor="start">ACQUISITION CIRCUIT  /  SIGNALS</text>
+<text x="1204" y="1095" font-family="Consolas,monospace" font-weight="700" font-size="15.5" fill="#486175" text-anchor="start">CONFIGURATION</text>
+<text x="1204" y="1133" font-family="Consolas,monospace" font-weight="700" font-size="21" fill="#122F44" text-anchor="start">FW v2  /  3× ADXL355</text>
+<text x="1494" y="1095" font-family="Consolas,monospace" font-weight="700" font-size="15.5" fill="#486175" text-anchor="start">SHEET   /   A3</text>
+<text x="1494" y="1133" font-family="Consolas,monospace" font-weight="700" font-size="21" fill="#122F44" text-anchor="start">02   /   03</text>
+</g>
+<g id="RP2350">
+<rect x="670" y="103" width="318" height="907" rx="0" fill="#FFFFFF" stroke="#122F44" stroke-width="2.3"/>
+<text x="670" y="92" font-family="Consolas,monospace" font-weight="700" font-size="19" fill="#486175" text-anchor="start">A3</text>
+<rect x="671.3" y="104.3" width="315.4" height="42" rx="0" fill="#F0F5F8" stroke="none" stroke-width="1"/>
+<text x="829.0" y="132" font-family="Segoe UI,Arial,sans-serif" font-weight="700" font-size="22" fill="#122F44" text-anchor="middle">RP2350A</text>
+<polyline points="670,147 988,147" stroke="#122F44" stroke-width="1.5" stroke-dasharray="none" fill="none"/>
+<text x="829.0" y="173" font-family="Consolas,monospace" font-weight="400" font-size="17" fill="#486175" text-anchor="middle">Waveshare RP2350-LCD-0.96</text>
+<polyline points="670,409 988,409" stroke="#122F44" stroke-width="1.3" stroke-dasharray="none" fill="none"/>
+<polyline points="670,713 988,713" stroke="#122F44" stroke-width="1.3" stroke-dasharray="none" fill="none"/>
+<text x="829" y="210" font-family="Consolas,monospace" font-weight="700" font-size="19" fill="#486175" text-anchor="middle">SPI0</text>
+<text x="829" y="237" font-family="Consolas,monospace" font-weight="400" font-size="16" fill="#486175" text-anchor="middle">MODE 0</text>
+<text x="829" y="263" font-family="Consolas,monospace" font-weight="400" font-size="16" fill="#486175" text-anchor="middle">7.5 MHz</text>
+<text x="829" y="308" font-family="Consolas,monospace" font-weight="700" font-size="18" fill="#73529D" text-anchor="middle">PWM</text>
+<text x="829" y="336" font-family="Consolas,monospace" font-weight="400" font-size="17" fill="#73529D" text-anchor="middle">4 kHz</text>
+<text x="829" y="362" font-family="Consolas,monospace" font-weight="400" font-size="17" fill="#73529D" text-anchor="middle">10 µs</text>
+<text x="829" y="529" font-family="Consolas,monospace" font-weight="700" font-size="19" fill="#486175" text-anchor="middle">I²C0</text>
+<text x="829" y="558" font-family="Consolas,monospace" font-weight="400" font-size="17" fill="#486175" text-anchor="middle">400 kHz</text>
+<text x="829" y="883" font-family="Consolas,monospace" font-weight="700" font-size="18" fill="#486175" text-anchor="middle">PG ↑</text>
+<text x="829" y="910" font-family="Consolas,monospace" font-weight="400" font-size="17" fill="#486175" text-anchor="middle">6 PPR</text>
+</g>
+<g id="ADXL_B1">
+<rect x="82" y="103" width="250" height="269" rx="0" fill="#FFFFFF" stroke="#122F44" stroke-width="2.3"/>
+<text x="82" y="92" font-family="Consolas,monospace" font-weight="700" font-size="19" fill="#486175" text-anchor="start">B1   FRONT BEARING</text>
+<rect x="83.3" y="104.3" width="247.4" height="42" rx="0" fill="#F0F5F8" stroke="none" stroke-width="1"/>
+<text x="207.0" y="132" font-family="Segoe UI,Arial,sans-serif" font-weight="700" font-size="22" fill="#122F44" text-anchor="middle">ADXL355</text>
+<polyline points="82,147 332,147" stroke="#122F44" stroke-width="1.5" stroke-dasharray="none" fill="none"/>
+<text x="97" y="193" font-family="Consolas,monospace" font-weight="700" font-size="18" fill="#486175" text-anchor="start">±4 g</text>
+<text x="97" y="223" font-family="Consolas,monospace" font-weight="400" font-size="17" fill="#486175" text-anchor="start">4 kS/s</text>
+<text x="97" y="261" font-family="Consolas,monospace" font-weight="400" font-size="16" fill="#486175" text-anchor="start">ax, ay, az</text>
+<text x="97" y="352" font-family="Consolas,monospace" font-weight="700" font-size="17" fill="#00756D" text-anchor="start">DIAG</text>
+<circle cx="670" cy="183" r="4.4" fill="#FFFFFF" stroke="#00756D" stroke-width="1.9"/>
+<text x="684" y="189" font-family="Consolas,monospace" font-weight="700" font-size="18" fill="#00756D" text-anchor="start">GP18</text>
+<polyline points="411,183 665,183" stroke="#00756D" stroke-width="2.2" stroke-dasharray="none" fill="none"/>
+<polyline points="411,183 411,791" stroke="#00756D" stroke-width="2.2" stroke-dasharray="none" fill="none"/>
+<circle cx="332" cy="183" r="4.4" fill="#FFFFFF" stroke="#00756D" stroke-width="1.9"/>
+<text x="318" y="189" font-family="Consolas,monospace" font-weight="700" font-size="18" fill="#00756D" text-anchor="end">SCLK</text>
+<polyline points="411,183 337,183" stroke="#00756D" stroke-width="2.2" stroke-dasharray="none" fill="none"/>
+<polygon points="337,183 348.0,188.06 348.0,177.94" fill="#00756D"/>
+<circle cx="411" cy="183" r="4.6" fill="#00756D"/>
+<circle cx="670" cy="216" r="4.4" fill="#FFFFFF" stroke="#00756D" stroke-width="1.9"/>
+<text x="684" y="222" font-family="Consolas,monospace" font-weight="700" font-size="18" fill="#00756D" text-anchor="start">GP19</text>
+<polyline points="466,216 665,216" stroke="#00756D" stroke-width="2.2" stroke-dasharray="none" fill="none"/>
+<polyline points="466,216 466,824" stroke="#00756D" stroke-width="2.2" stroke-dasharray="none" fill="none"/>
+<circle cx="332" cy="216" r="4.4" fill="#FFFFFF" stroke="#00756D" stroke-width="1.9"/>
+<text x="318" y="222" font-family="Consolas,monospace" font-weight="700" font-size="18" fill="#00756D" text-anchor="end">MOSI</text>
+<polyline points="466,216 337,216" stroke="#00756D" stroke-width="2.2" stroke-dasharray="none" fill="none"/>
+<polygon points="337,216 348.0,221.06 348.0,210.94" fill="#00756D"/>
+<circle cx="466" cy="216" r="4.6" fill="#00756D"/>
+<circle cx="670" cy="249" r="4.4" fill="#FFFFFF" stroke="#00756D" stroke-width="1.9"/>
+<text x="684" y="255" font-family="Consolas,monospace" font-weight="700" font-size="18" fill="#00756D" text-anchor="start">GP16</text>
+<polyline points="521,249 665,249" stroke="#00756D" stroke-width="2.2" stroke-dasharray="none" fill="none"/>
+<polyline points="521,249 521,857" stroke="#00756D" stroke-width="2.2" stroke-dasharray="none" fill="none"/>
+<circle cx="332" cy="249" r="4.4" fill="#FFFFFF" stroke="#00756D" stroke-width="1.9"/>
+<text x="318" y="255" font-family="Consolas,monospace" font-weight="700" font-size="18" fill="#00756D" text-anchor="end">MISO</text>
+<polyline points="337,249 521,249" stroke="#00756D" stroke-width="2.2" stroke-dasharray="none" fill="none"/>
+<polygon points="521,249 510.0,243.94 510.0,254.06" fill="#00756D"/>
+<circle cx="521" cy="249" r="4.6" fill="#00756D"/>
+<circle cx="670" cy="282" r="4.4" fill="#FFFFFF" stroke="#73529D" stroke-width="1.9"/>
+<text x="684" y="288" font-family="Consolas,monospace" font-weight="700" font-size="18" fill="#73529D" text-anchor="start">GP22</text>
+<polyline points="576,282 665,282" stroke="#73529D" stroke-width="2.2" stroke-dasharray="none" fill="none"/>
+<polyline points="576,282 576,890" stroke="#73529D" stroke-width="2.2" stroke-dasharray="none" fill="none"/>
+<circle cx="332" cy="282" r="4.4" fill="#FFFFFF" stroke="#73529D" stroke-width="1.9"/>
+<text x="318" y="288" font-family="Consolas,monospace" font-weight="700" font-size="18" fill="#73529D" text-anchor="end">DRDY</text>
+<polyline points="337,282 576,282" stroke="#73529D" stroke-width="2.2" stroke-dasharray="none" fill="none"/>
+<rect x="358" y="275" width="37" height="14" rx="0" fill="#FFFFFF" stroke="#73529D" stroke-width="2"/>
+<text x="346" y="269" font-family="Consolas,monospace" font-weight="700" font-size="15" fill="#73529D" text-anchor="start">R1 1k*</text>
+<polygon points="337,282 347.0,286.6 347.0,277.4" fill="#73529D"/>
+<circle cx="576" cy="282" r="4.6" fill="#73529D"/>
+<circle cx="332" cy="319" r="4.4" fill="#FFFFFF" stroke="#2152A3" stroke-width="1.9"/>
+<text x="318" y="325" font-family="Consolas,monospace" font-weight="700" font-size="18" fill="#2152A3" text-anchor="end">/CS</text>
+<circle cx="670" cy="319" r="4.4" fill="#FFFFFF" stroke="#2152A3" stroke-width="1.9"/>
+<text x="684" y="325" font-family="Consolas,monospace" font-weight="700" font-size="18" fill="#2152A3" text-anchor="start">GP20</text>
+<polyline points="665,319 337,319" stroke="#2152A3" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<polygon points="337,319 349.0,324.52 349.0,313.48" fill="#2152A3"/>
+<circle cx="332" cy="352" r="4.4" fill="#FFFFFF" stroke="#00756D" stroke-width="1.9"/>
+<text x="318" y="358" font-family="Consolas,monospace" font-weight="700" font-size="18" fill="#00756D" text-anchor="end">INT1</text>
+<circle cx="670" cy="352" r="4.4" fill="#FFFFFF" stroke="#00756D" stroke-width="1.9"/>
+<text x="684" y="358" font-family="Consolas,monospace" font-weight="700" font-size="18" fill="#00756D" text-anchor="start">GP27</text>
+<polyline points="337,352 665,352" stroke="#00756D" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<polygon points="665,352 653.0,346.48 653.0,357.52" fill="#00756D"/>
+<text x="746" y="358" font-family="Consolas,monospace" font-weight="700" font-size="19" fill="#00756D" text-anchor="start">↓</text>
+</g>
+<g id="ADXL_B2">
+<rect x="82" y="407" width="250" height="269" rx="0" fill="#FFFFFF" stroke="#122F44" stroke-width="2.3"/>
+<text x="82" y="396" font-family="Consolas,monospace" font-weight="700" font-size="19" fill="#486175" text-anchor="start">B2   REAR BEARING</text>
+<rect x="83.3" y="408.3" width="247.4" height="42" rx="0" fill="#F0F5F8" stroke="none" stroke-width="1"/>
+<text x="207.0" y="436" font-family="Segoe UI,Arial,sans-serif" font-weight="700" font-size="22" fill="#122F44" text-anchor="middle">ADXL355</text>
+<polyline points="82,451 332,451" stroke="#122F44" stroke-width="1.5" stroke-dasharray="none" fill="none"/>
+<text x="97" y="497" font-family="Consolas,monospace" font-weight="700" font-size="18" fill="#486175" text-anchor="start">±4 g</text>
+<text x="97" y="527" font-family="Consolas,monospace" font-weight="400" font-size="17" fill="#486175" text-anchor="start">4 kS/s</text>
+<text x="97" y="565" font-family="Consolas,monospace" font-weight="400" font-size="16" fill="#486175" text-anchor="start">ax1, ay1, az1</text>
+<text x="97" y="656" font-family="Consolas,monospace" font-weight="700" font-size="17" fill="#00756D" text-anchor="start">SAMPLE IRQ</text>
+<circle cx="332" cy="487" r="4.4" fill="#FFFFFF" stroke="#00756D" stroke-width="1.9"/>
+<text x="318" y="493" font-family="Consolas,monospace" font-weight="700" font-size="18" fill="#00756D" text-anchor="end">SCLK</text>
+<polyline points="411,487 337,487" stroke="#00756D" stroke-width="2.2" stroke-dasharray="none" fill="none"/>
+<polygon points="337,487 348.0,492.06 348.0,481.94" fill="#00756D"/>
+<circle cx="411" cy="487" r="4.6" fill="#00756D"/>
+<circle cx="332" cy="520" r="4.4" fill="#FFFFFF" stroke="#00756D" stroke-width="1.9"/>
+<text x="318" y="526" font-family="Consolas,monospace" font-weight="700" font-size="18" fill="#00756D" text-anchor="end">MOSI</text>
+<polyline points="466,520 337,520" stroke="#00756D" stroke-width="2.2" stroke-dasharray="none" fill="none"/>
+<polygon points="337,520 348.0,525.06 348.0,514.94" fill="#00756D"/>
+<circle cx="466" cy="520" r="4.6" fill="#00756D"/>
+<circle cx="332" cy="553" r="4.4" fill="#FFFFFF" stroke="#00756D" stroke-width="1.9"/>
+<text x="318" y="559" font-family="Consolas,monospace" font-weight="700" font-size="18" fill="#00756D" text-anchor="end">MISO</text>
+<polyline points="337,553 521,553" stroke="#00756D" stroke-width="2.2" stroke-dasharray="none" fill="none"/>
+<polygon points="521,553 510.0,547.94 510.0,558.06" fill="#00756D"/>
+<circle cx="521" cy="553" r="4.6" fill="#00756D"/>
+<circle cx="332" cy="586" r="4.4" fill="#FFFFFF" stroke="#73529D" stroke-width="1.9"/>
+<text x="318" y="592" font-family="Consolas,monospace" font-weight="700" font-size="18" fill="#73529D" text-anchor="end">DRDY</text>
+<polyline points="337,586 576,586" stroke="#73529D" stroke-width="2.2" stroke-dasharray="none" fill="none"/>
+<rect x="358" y="579" width="37" height="14" rx="0" fill="#FFFFFF" stroke="#73529D" stroke-width="2"/>
+<text x="346" y="573" font-family="Consolas,monospace" font-weight="700" font-size="15" fill="#73529D" text-anchor="start">R2 1k*</text>
+<polygon points="337,586 347.0,590.6 347.0,581.4" fill="#73529D"/>
+<circle cx="576" cy="586" r="4.6" fill="#73529D"/>
+<circle cx="332" cy="623" r="4.4" fill="#FFFFFF" stroke="#2152A3" stroke-width="1.9"/>
+<text x="318" y="629" font-family="Consolas,monospace" font-weight="700" font-size="18" fill="#2152A3" text-anchor="end">/CS</text>
+<circle cx="670" cy="623" r="4.4" fill="#FFFFFF" stroke="#2152A3" stroke-width="1.9"/>
+<text x="684" y="629" font-family="Consolas,monospace" font-weight="700" font-size="18" fill="#2152A3" text-anchor="start">GP17</text>
+<polyline points="665,623 337,623" stroke="#2152A3" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<polygon points="337,623 349.0,628.52 349.0,617.48" fill="#2152A3"/>
+<circle cx="332" cy="656" r="4.4" fill="#FFFFFF" stroke="#00756D" stroke-width="1.9"/>
+<text x="318" y="662" font-family="Consolas,monospace" font-weight="700" font-size="18" fill="#00756D" text-anchor="end">INT1</text>
+<circle cx="670" cy="656" r="4.4" fill="#FFFFFF" stroke="#00756D" stroke-width="1.9"/>
+<text x="684" y="662" font-family="Consolas,monospace" font-weight="700" font-size="18" fill="#00756D" text-anchor="start">GP26</text>
+<polyline points="337,656 665,656" stroke="#00756D" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<polygon points="665,656 653.0,650.48 653.0,661.52" fill="#00756D"/>
+<text x="746" y="662" font-family="Consolas,monospace" font-weight="700" font-size="19" fill="#00756D" text-anchor="start">↓</text>
+</g>
+<g id="ADXL_B3">
+<rect x="82" y="711" width="250" height="269" rx="0" fill="#FFFFFF" stroke="#122F44" stroke-width="2.3"/>
+<text x="82" y="700" font-family="Consolas,monospace" font-weight="700" font-size="19" fill="#486175" text-anchor="start">B3   BENCH FRAME</text>
+<rect x="83.3" y="712.3" width="247.4" height="42" rx="0" fill="#F0F5F8" stroke="none" stroke-width="1"/>
+<text x="207.0" y="740" font-family="Segoe UI,Arial,sans-serif" font-weight="700" font-size="22" fill="#122F44" text-anchor="middle">ADXL355</text>
+<polyline points="82,755 332,755" stroke="#122F44" stroke-width="1.5" stroke-dasharray="none" fill="none"/>
+<text x="97" y="801" font-family="Consolas,monospace" font-weight="700" font-size="18" fill="#486175" text-anchor="start">±4 g</text>
+<text x="97" y="831" font-family="Consolas,monospace" font-weight="400" font-size="17" fill="#486175" text-anchor="start">4 kS/s</text>
+<text x="97" y="869" font-family="Consolas,monospace" font-weight="400" font-size="16" fill="#486175" text-anchor="start">ax2, ay2, az2</text>
+<text x="97" y="960" font-family="Consolas,monospace" font-weight="700" font-size="17" fill="#00756D" text-anchor="start">DIAG</text>
+<circle cx="332" cy="791" r="4.4" fill="#FFFFFF" stroke="#00756D" stroke-width="1.9"/>
+<text x="318" y="797" font-family="Consolas,monospace" font-weight="700" font-size="18" fill="#00756D" text-anchor="end">SCLK</text>
+<polyline points="411,791 337,791" stroke="#00756D" stroke-width="2.2" stroke-dasharray="none" fill="none"/>
+<polygon points="337,791 348.0,796.06 348.0,785.94" fill="#00756D"/>
+<circle cx="411" cy="791" r="4.6" fill="#00756D"/>
+<circle cx="332" cy="824" r="4.4" fill="#FFFFFF" stroke="#00756D" stroke-width="1.9"/>
+<text x="318" y="830" font-family="Consolas,monospace" font-weight="700" font-size="18" fill="#00756D" text-anchor="end">MOSI</text>
+<polyline points="466,824 337,824" stroke="#00756D" stroke-width="2.2" stroke-dasharray="none" fill="none"/>
+<polygon points="337,824 348.0,829.06 348.0,818.94" fill="#00756D"/>
+<circle cx="466" cy="824" r="4.6" fill="#00756D"/>
+<circle cx="332" cy="857" r="4.4" fill="#FFFFFF" stroke="#00756D" stroke-width="1.9"/>
+<text x="318" y="863" font-family="Consolas,monospace" font-weight="700" font-size="18" fill="#00756D" text-anchor="end">MISO</text>
+<polyline points="337,857 521,857" stroke="#00756D" stroke-width="2.2" stroke-dasharray="none" fill="none"/>
+<polygon points="521,857 510.0,851.94 510.0,862.06" fill="#00756D"/>
+<circle cx="521" cy="857" r="4.6" fill="#00756D"/>
+<circle cx="332" cy="890" r="4.4" fill="#FFFFFF" stroke="#73529D" stroke-width="1.9"/>
+<text x="318" y="896" font-family="Consolas,monospace" font-weight="700" font-size="18" fill="#73529D" text-anchor="end">DRDY</text>
+<polyline points="337,890 576,890" stroke="#73529D" stroke-width="2.2" stroke-dasharray="none" fill="none"/>
+<rect x="358" y="883" width="37" height="14" rx="0" fill="#FFFFFF" stroke="#73529D" stroke-width="2"/>
+<text x="346" y="877" font-family="Consolas,monospace" font-weight="700" font-size="15" fill="#73529D" text-anchor="start">R3 1k*</text>
+<polygon points="337,890 347.0,894.6 347.0,885.4" fill="#73529D"/>
+<circle cx="576" cy="890" r="4.6" fill="#73529D"/>
+<circle cx="332" cy="927" r="4.4" fill="#FFFFFF" stroke="#2152A3" stroke-width="1.9"/>
+<text x="318" y="933" font-family="Consolas,monospace" font-weight="700" font-size="18" fill="#2152A3" text-anchor="end">/CS</text>
+<circle cx="670" cy="927" r="4.4" fill="#FFFFFF" stroke="#2152A3" stroke-width="1.9"/>
+<text x="684" y="933" font-family="Consolas,monospace" font-weight="700" font-size="18" fill="#2152A3" text-anchor="start">GP21</text>
+<polyline points="665,927 337,927" stroke="#2152A3" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<polygon points="337,927 349.0,932.52 349.0,921.48" fill="#2152A3"/>
+<circle cx="332" cy="960" r="4.4" fill="#FFFFFF" stroke="#00756D" stroke-width="1.9"/>
+<text x="318" y="966" font-family="Consolas,monospace" font-weight="700" font-size="18" fill="#00756D" text-anchor="end">INT1</text>
+<circle cx="670" cy="960" r="4.4" fill="#FFFFFF" stroke="#00756D" stroke-width="1.9"/>
+<text x="684" y="966" font-family="Consolas,monospace" font-weight="700" font-size="18" fill="#00756D" text-anchor="start">GP28</text>
+<polyline points="337,960 665,960" stroke="#00756D" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<polygon points="665,960 653.0,954.48 653.0,965.52" fill="#00756D"/>
+<text x="746" y="966" font-family="Consolas,monospace" font-weight="700" font-size="19" fill="#00756D" text-anchor="start">↓</text>
+</g>
+<g id="LCD">
+<rect x="1324" y="103" width="269" height="275" rx="0" fill="#FFFFFF" stroke="#122F44" stroke-width="2.3"/>
+<text x="1324" y="92" font-family="Consolas,monospace" font-weight="700" font-size="19" fill="#486175" text-anchor="start">DS1   LCD</text>
+<rect x="1325.3" y="104.3" width="266.4" height="42" rx="0" fill="#F0F5F8" stroke="none" stroke-width="1"/>
+<text x="1458.5" y="132" font-family="Segoe UI,Arial,sans-serif" font-weight="700" font-size="22" fill="#122F44" text-anchor="middle">ST7735</text>
+<polyline points="1324,147 1593,147" stroke="#122F44" stroke-width="1.5" stroke-dasharray="none" fill="none"/>
+<circle cx="988" cy="183" r="4.4" fill="#FFFFFF" stroke="#2152A3" stroke-width="1.9"/>
+<text x="974" y="189" font-family="Consolas,monospace" font-weight="700" font-size="18" fill="#2152A3" text-anchor="end">GP10</text>
+<circle cx="1324" cy="183" r="4.4" fill="#FFFFFF" stroke="#2152A3" stroke-width="1.9"/>
+<text x="1338" y="189" font-family="Consolas,monospace" font-weight="700" font-size="18" fill="#2152A3" text-anchor="start">SCK</text>
+<polyline points="993,183 1319,183" stroke="#2152A3" stroke-width="2.2" stroke-dasharray="none" fill="none"/>
+<polygon points="1319,183 1307.0,177.48 1307.0,188.52" fill="#2152A3"/>
+<text x="1156" y="174" font-family="Consolas,monospace" font-weight="700" font-size="17" fill="#2152A3" text-anchor="middle">SPI1</text>
+<circle cx="988" cy="216" r="4.4" fill="#FFFFFF" stroke="#2152A3" stroke-width="1.9"/>
+<text x="974" y="222" font-family="Consolas,monospace" font-weight="700" font-size="18" fill="#2152A3" text-anchor="end">GP11</text>
+<circle cx="1324" cy="216" r="4.4" fill="#FFFFFF" stroke="#2152A3" stroke-width="1.9"/>
+<text x="1338" y="222" font-family="Consolas,monospace" font-weight="700" font-size="18" fill="#2152A3" text-anchor="start">MOSI</text>
+<polyline points="993,216 1319,216" stroke="#2152A3" stroke-width="2.2" stroke-dasharray="none" fill="none"/>
+<polygon points="1319,216 1307.0,210.48 1307.0,221.52" fill="#2152A3"/>
+<circle cx="988" cy="249" r="4.4" fill="#FFFFFF" stroke="#2152A3" stroke-width="1.9"/>
+<text x="974" y="255" font-family="Consolas,monospace" font-weight="700" font-size="18" fill="#2152A3" text-anchor="end">GP9</text>
+<circle cx="1324" cy="249" r="4.4" fill="#FFFFFF" stroke="#2152A3" stroke-width="1.9"/>
+<text x="1338" y="255" font-family="Consolas,monospace" font-weight="700" font-size="18" fill="#2152A3" text-anchor="start">/CS</text>
+<polyline points="993,249 1319,249" stroke="#2152A3" stroke-width="2.2" stroke-dasharray="none" fill="none"/>
+<polygon points="1319,249 1307.0,243.48 1307.0,254.52" fill="#2152A3"/>
+<circle cx="988" cy="282" r="4.4" fill="#FFFFFF" stroke="#2152A3" stroke-width="1.9"/>
+<text x="974" y="288" font-family="Consolas,monospace" font-weight="700" font-size="18" fill="#2152A3" text-anchor="end">GP8</text>
+<circle cx="1324" cy="282" r="4.4" fill="#FFFFFF" stroke="#2152A3" stroke-width="1.9"/>
+<text x="1338" y="288" font-family="Consolas,monospace" font-weight="700" font-size="18" fill="#2152A3" text-anchor="start">D/C</text>
+<polyline points="993,282 1319,282" stroke="#2152A3" stroke-width="2.2" stroke-dasharray="none" fill="none"/>
+<polygon points="1319,282 1307.0,276.48 1307.0,287.52" fill="#2152A3"/>
+<circle cx="988" cy="315" r="4.4" fill="#FFFFFF" stroke="#2152A3" stroke-width="1.9"/>
+<text x="974" y="321" font-family="Consolas,monospace" font-weight="700" font-size="18" fill="#2152A3" text-anchor="end">GP12</text>
+<circle cx="1324" cy="315" r="4.4" fill="#FFFFFF" stroke="#2152A3" stroke-width="1.9"/>
+<text x="1338" y="321" font-family="Consolas,monospace" font-weight="700" font-size="18" fill="#2152A3" text-anchor="start">/RST</text>
+<polyline points="993,315 1319,315" stroke="#2152A3" stroke-width="2.2" stroke-dasharray="none" fill="none"/>
+<polygon points="1319,315 1307.0,309.48 1307.0,320.52" fill="#2152A3"/>
+<circle cx="988" cy="348" r="4.4" fill="#FFFFFF" stroke="#2152A3" stroke-width="1.9"/>
+<text x="974" y="354" font-family="Consolas,monospace" font-weight="700" font-size="18" fill="#2152A3" text-anchor="end">GP25</text>
+<circle cx="1324" cy="348" r="4.4" fill="#FFFFFF" stroke="#2152A3" stroke-width="1.9"/>
+<text x="1338" y="354" font-family="Consolas,monospace" font-weight="700" font-size="18" fill="#2152A3" text-anchor="start">BLK</text>
+<polyline points="993,348 1319,348" stroke="#2152A3" stroke-width="2.2" stroke-dasharray="none" fill="none"/>
+<polygon points="1319,348 1307.0,342.48 1307.0,353.52" fill="#2152A3"/>
+<text x="1156" y="339" font-family="Consolas,monospace" font-weight="700" font-size="17" fill="#2152A3" text-anchor="middle">PWM</text>
+<rect x="1421" y="199" width="147" height="90" rx="0" fill="#F0F5F8" stroke="#122F44" stroke-width="2"/>
+<text x="1495" y="250" font-family="Consolas,monospace" font-weight="700" font-size="20" fill="#122F44" text-anchor="middle">160 × 80</text>
+</g>
+<g id="INA226">
+<rect x="1324" y="470" width="269" height="153" rx="0" fill="#FFFFFF" stroke="#122F44" stroke-width="2.3"/>
+<text x="1324" y="459" font-family="Consolas,monospace" font-weight="700" font-size="19" fill="#486175" text-anchor="start">U1   DC INPUT</text>
+<rect x="1325.3" y="471.3" width="266.4" height="42" rx="0" fill="#F0F5F8" stroke="none" stroke-width="1"/>
+<text x="1458.5" y="499" font-family="Segoe UI,Arial,sans-serif" font-weight="700" font-size="22" fill="#122F44" text-anchor="middle">INA226</text>
+<polyline points="1324,514 1593,514" stroke="#122F44" stroke-width="1.5" stroke-dasharray="none" fill="none"/>
+<circle cx="988" cy="549" r="4.4" fill="#FFFFFF" stroke="#00756D" stroke-width="1.9"/>
+<text x="974" y="555" font-family="Consolas,monospace" font-weight="700" font-size="18" fill="#00756D" text-anchor="end">GP4</text>
+<circle cx="1324" cy="549" r="4.4" fill="#FFFFFF" stroke="#00756D" stroke-width="1.9"/>
+<text x="1338" y="555" font-family="Consolas,monospace" font-weight="700" font-size="18" fill="#00756D" text-anchor="start">SDA</text>
+<polyline points="993,549 1319,549" stroke="#00756D" stroke-width="2.3" stroke-dasharray="none" fill="none"/>
+<polygon points="1319,549 1307.0,543.48 1307.0,554.52" fill="#00756D"/>
+<polygon points="993,549 1005.0,554.52 1005.0,543.48" fill="#00756D"/>
+<circle cx="988" cy="588" r="4.4" fill="#FFFFFF" stroke="#00756D" stroke-width="1.9"/>
+<text x="974" y="594" font-family="Consolas,monospace" font-weight="700" font-size="18" fill="#00756D" text-anchor="end">GP5</text>
+<circle cx="1324" cy="588" r="4.4" fill="#FFFFFF" stroke="#00756D" stroke-width="1.9"/>
+<text x="1338" y="594" font-family="Consolas,monospace" font-weight="700" font-size="18" fill="#00756D" text-anchor="start">SCL</text>
+<polyline points="993,588 1319,588" stroke="#00756D" stroke-width="2.3" stroke-dasharray="none" fill="none"/>
+<polygon points="1319,588 1307.0,582.48 1307.0,593.52" fill="#00756D"/>
+<text x="1462" y="554" font-family="Consolas,monospace" font-weight="700" font-size="19" fill="#122F44" text-anchor="start">0x40</text>
+<text x="1462" y="593" font-family="Consolas,monospace" font-weight="400" font-size="18" fill="#486175" text-anchor="start">10 mΩ</text>
+</g>
+<g id="Mode">
+<circle cx="988" cy="666" r="4.4" fill="#FFFFFF" stroke="#2152A3" stroke-width="1.9"/>
+<text x="974" y="672" font-family="Consolas,monospace" font-weight="700" font-size="18" fill="#2152A3" text-anchor="end">GP1</text>
+<polyline points="993,666 1183,666" stroke="#2152A3" stroke-width="2.2" stroke-dasharray="none" fill="none"/>
+<circle cx="1183" cy="666" r="4" fill="#FFFFFF" stroke="#2152A3" stroke-width="2"/>
+<circle cx="1247" cy="666" r="4" fill="#FFFFFF" stroke="#2152A3" stroke-width="2"/>
+<text x="1211" y="625" font-family="Consolas,monospace" font-weight="700" font-size="17" fill="#2152A3" text-anchor="middle">S1*</text>
+<polyline points="1186,665 1239,640" stroke="#2152A3" stroke-width="2.5" stroke-dasharray="none" fill="none"/>
+<polyline points="1252,666 1292,666 1292,689" stroke="#2152A3" stroke-width="2.2" stroke-dasharray="none" fill="none"/>
+<polyline points="1278,689 1306,689" stroke="#2152A3" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<polyline points="1283,694 1301,694" stroke="#2152A3" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<polyline points="1288,699 1296,699" stroke="#2152A3" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<text x="1027" y="650" font-family="Consolas,monospace" font-weight="700" font-size="16" fill="#2152A3" text-anchor="start">INT. PULL-UP</text>
+<text x="1333" y="662" font-family="Consolas,monospace" font-weight="700" font-size="18" fill="#2152A3" text-anchor="start">H   USB CDC</text>
+<text x="1333" y="690" font-family="Consolas,monospace" font-weight="700" font-size="18" fill="#2152A3" text-anchor="start">L   LCD</text>
+</g>
+<g id="PG">
+<rect x="1324" y="790" width="269" height="191" rx="0" fill="#FFFFFF" stroke="#122F44" stroke-width="2.3"/>
+<text x="1324" y="779" font-family="Consolas,monospace" font-weight="700" font-size="19" fill="#486175" text-anchor="start">A1   TACH</text>
+<rect x="1325.3" y="791.3" width="266.4" height="42" rx="0" fill="#F0F5F8" stroke="none" stroke-width="1"/>
+<text x="1458.5" y="819" font-family="Segoe UI,Arial,sans-serif" font-weight="700" font-size="22" fill="#122F44" text-anchor="middle">BD10LR</text>
+<polyline points="1324,834 1593,834" stroke="#122F44" stroke-width="1.5" stroke-dasharray="none" fill="none"/>
+<circle cx="988" cy="880" r="4.4" fill="#FFFFFF" stroke="#00756D" stroke-width="1.9"/>
+<text x="974" y="886" font-family="Consolas,monospace" font-weight="700" font-size="18" fill="#00756D" text-anchor="end">GP14</text>
+<circle cx="1324" cy="880" r="4.4" fill="#FFFFFF" stroke="#00756D" stroke-width="1.9"/>
+<text x="1338" y="886" font-family="Consolas,monospace" font-weight="700" font-size="18" fill="#00756D" text-anchor="start">1   PG</text>
+<circle cx="1324" cy="947" r="4.4" fill="#FFFFFF" stroke="#122F44" stroke-width="1.9"/>
+<text x="1338" y="953" font-family="Consolas,monospace" font-weight="700" font-size="18" fill="#122F44" text-anchor="start">5   GND*</text>
+<polyline points="1319,880 993,880" stroke="#00756D" stroke-width="2.3" stroke-dasharray="none" fill="none"/>
+<polygon points="993,880 1005.0,885.52 1005.0,874.48" fill="#00756D"/>
+<text x="1007" y="864" font-family="Consolas,monospace" font-weight="700" font-size="16" fill="#00756D" text-anchor="start">INT. PULL-UP</text>
+<polyline points="1180,754 1180,880" stroke="#00756D" stroke-width="2.1" stroke-dasharray="none" fill="none"/>
+<polyline points="1165,754 1195,754" stroke="#00756D" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<text x="1180" y="744" font-family="Consolas,monospace" font-weight="700" font-size="18" fill="#00756D" text-anchor="middle">+3V3</text>
+<rect x="1173" y="786" width="14" height="51" rx="0" fill="#FFFFFF" stroke="#00756D" stroke-width="2"/>
+<circle cx="1180" cy="880" r="4.5" fill="#00756D"/>
+<text x="1202" y="808" font-family="Consolas,monospace" font-weight="700" font-size="17" fill="#00756D" text-anchor="start">R4</text>
+<text x="1202" y="830" font-family="Consolas,monospace" font-weight="700" font-size="17" fill="#00756D" text-anchor="start">10k*</text>
+<polyline points="1319,947 1180,947 1180,970" stroke="#122F44" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<polyline points="1166,970 1194,970" stroke="#122F44" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<polyline points="1171,975 1189,975" stroke="#122F44" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<polyline points="1176,980 1184,980" stroke="#122F44" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<text x="1014" y="1013" font-family="Consolas,monospace" font-weight="400" font-size="17" fill="#486175" text-anchor="start">* VERIFY   /   R1–R4   ·   S1   ·   PG GND</text>
+</g>
+<text x="82" y="1024" font-family="Consolas,monospace" font-weight="700" font-size="17" fill="#00756D" text-anchor="start">SPI0   /   SCLK · MOSI · MISO     +     SYNC → DRDY</text>
+</svg>

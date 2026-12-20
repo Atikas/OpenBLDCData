@@ -57,6 +57,10 @@ The recordings were collected with two versions of the acquisition firmware.
 Settings marked `v1` and `v2` below refer to these versions, which are described
 in [Acquisition Firmware Versions](#acquisition-firmware-versions).
 
+#### 02 – RP2350 wiring (firmware v2, 3 × ADXL355)
+
+[![RP2350 pin assignments for three ADXL355 accelerometers, the INA226, the onboard LCD and the BD10LR tachometer signal](images/02_Signals.png)](images/02_Signals.svg)
+
 #### Microcontroller
 
 Data acquisition was performed using a [Waveshare RP2350-LCD-0.96](https://www.waveshare.com/rp2350-lcd-0.96.htm), a Pico-compatible board based on the Raspberry Pi RP2350A. It has a 0.96-inch 160 × 80 IPS LCD, 26 GPIO pins, and SPI, I²C, UART, and 12-bit ADC interfaces for the test-bench sensors. The LCD was not needed for data acquisition, but it was useful during setup and experiments. While the LCD mode is switched on, the firmware does not stream data over USB. The device produces a small sampling-time jitter. See [`sampling_validation.ipynb`](src/sampling_validation.ipynb) for a detailed validation of the sampling intervals of firmware v1 recordings.
