@@ -169,28 +169,39 @@ The main hardware components are:
 | Component | Model / description |
 | --- | --- |
 | Motor driver | [BD10LR BLDC](<BLD-120A updated(BD10LR).pdf>) |
-| Motor under test (MUT) | [STEPPEROLINE BLDC Motor 57BYA54-24-01](<57BYA54-24-01.pdf>) |
+| Motor under test (MUT), units 1–3 | [STEPPEROLINE BLDC Motor 57BYA54-24-01](<57BYA54-24-01.pdf>) |
+| Motor under test (MUT), unit 4 | [STEPPERONLINE BLDC Motor 57BLY54-24-01](<57BLY54-24-01.pdf>) |
 | Load | Hysteresis Brake AHB-05M |
 | Battery supply | NP-12-1.2Ah lead-acid battery, 2x in series |
 | Laboratory power supply | UNIT-T UTP3305 |
 
 ### MUT Parameters
 
-The motor under test is a BLDC Motor 57BYA54-24-01 with the following nominal
-parameters:
+Motor units 1, 2 and 3 are STEPPERONLINE BLDC Motor 57BYA54-24-01. Motor unit
+4 is STEPPERONLINE BLDC Motor 57BLY54-24-01. Both models have the same housing
+(⌀57 mm frame, 53.5 mm body, ⌀8 × 21 mm shaft, same flange), but they are
+different models with different windings and nominal parameters:
 
-| Parameter | Value |
-| --- | --- |
-| Phase | 3 |
-| Poles | 4 |
-| Rated voltage | 24 V |
-| Rated torque | 0.16 Nm (22.66 oz.in) |
-| Rated power | 50 W |
-| Rated speed | 3000 +/- 10% rpm |
-| Rated current | 2.90 A |
-| No-load speed | 3800 +/- 10% rpm |
-| Resistance per phase | 1.02 +/- 10% Ohms |
-| Inductance per phase | 2.61 +/- 20% mH |
+| Parameter | 57BYA54-24-01 (units 1–3) | 57BLY54-24-01 (unit 4) |
+| --- | --- | --- |
+| Phase | 3 | 3 |
+| Poles | 4 | 4 |
+| Rated voltage | 24 V | 24 V |
+| Rated torque | 0.16 Nm | 0.16 Nm |
+| Rated power | 50 W | 67 W |
+| Rated speed | 3000 +/- 10% rpm | 4000 +/- 10% rpm |
+| Rated current | 2.90 A | 4.1 +/- 10% A |
+| No-load speed | 3800 +/- 10% rpm | 5100 +/- 10% rpm* |
+| Resistance per phase | 1.02 +/- 10% Ohms | 0.60 +/- 10% Ohms (25 °C) |
+| Inductance per phase | 2.61 +/- 20% mH | 1.40 +/- 20% mH (1 kHz) |
+| Back EMF constant | 4.50 +/- 5% V/krpm | 3.2 V/krpm |
+| Winding connection (datasheet drawing) | Delta | Star |
+| Shaft | ⌀8 mm with a 7.5 mm flat | ⌀8 mm round |
+
+Values for 57BLY54-24-01 are taken from the manufacturer's datasheet
+[`57BLY54-24-01.pdf`](<57BLY54-24-01.pdf>). \*The no-load speed is not given in
+the datasheet; it is taken from the manufacturer's
+[product page](https://www.omc-stepperonline.com/24v-4000rpm-0-16nm-67w-4-1a-ф57x53-5mm-brushless-dc-motor-57bly54-24-01).
 
 ### Bearing Geometry
 
@@ -239,7 +250,7 @@ CSV files are stored in the `data/` directory.
 Most file names follow this structure:
 
 ```text
-analize_<state><id>[_quality]_<speed>rpm_<load-current>mA[_<direction>][_<rotor-start>]_<power-source>.csv
+analize_<state><id>[_quality]_<speed>rpm_<load-current>mA[_<direction>][_<axis-angle>][_<rotor-start>]_<power-source>.csv
 ```
 
 Examples:
@@ -247,6 +258,7 @@ Examples:
 ```text
 analize_healthy16_ENV_1000rpm_64mA_bat.csv
 analize_healthy33_500rpm_38mA_cw_rs_mait.csv
+analize_healthy33_1000rpm_64mA_ccw_p30deg_rn_mait.csv
 ```
 
 The `<state>` field identifies the MUT health state. The dataset covers the
@@ -267,7 +279,9 @@ motor unit and the experiment number.
 The first digit(s) indicate the motor unit, and the last digit indicates the
 experiment number with same conditions. For example, `10` means motor 1, 
 experiment 1; `25` means motor 2, experiment 6. The fault conditions were kept 
-identical across motor units `1`, `2`, and `3`.
+identical across motor units `1`, `2`, and `3`. Motor unit `4` is a different
+motor model, 57BLY54-24-01 (see [MUT Parameters](#mut-parameters)); IDs starting
+with `4` therefore belong to this model.
 The same faulty 608ZZ front bearing, the same faulty 606ZZ rear bearing, and the
 same 2.5° angular misalignment setup were used for each motor.
 
@@ -280,22 +294,29 @@ before combining recordings from both versions.
 The `<speed>rpm` field indicates the approximate MUT speed setpoint. The
 main dataset covers operating speeds of 500, 1000, and 1500 rpm. Additional
 recordings at 2000, 2500, and 3000 rpm are provided as supplementary data and
-are limited to 75% or 100% motor load. The exact rotational speed can be
+are limited to brake currents of 96 mA and 128 mA. The exact rotational speed can be
 calculated from the `pg_rpm` pulse signal, where six pulses correspond to one
 full mechanical revolution. A Python example of this calculation is provided in
 [`src/RPM_calculation.ipynb`](src/RPM_calculation.ipynb).
 
-The `<load-current>mA` field indicates the current setting used to define the
-approximate mechanical load. The mapping is given below.
-The current value in each file name corresponds to the approximate motor load:
+The `<load-current>mA` field gives the current of the hysteresis brake coil
+that loads the MUT. The brake torque does not depend linearly on this current,
+so the current identifies the load setting only and is not a measure of the
+motor load. The recordings use the following brake currents:
 
-| Motor load | Current |
+| `<load-current>` value | Brake current |
 | --- | --- |
-| ~15% | 19 mA |
-| ~30% | 38 mA |
-| ~50% | 64 mA |
-| ~75% | 96 mA |
-| ~100% | 128 mA |
+| `0mA` | 0 mA (brake off) |
+| `19mA` | 19 mA |
+| `38mA` | 38 mA |
+| `64mA` | 64 mA |
+| `96mA` | 96 mA |
+| `128mA` | 128 mA |
+| `150mA` | 150 mA |
+| `170mA` | 170 mA |
+
+In a `0mA` recording the brake power supply output is switched off, so the
+brake coil carries no current.
 
 In a recording made while the speed or the load changes, the corresponding
 field gives the start and end values instead of one value. These recordings
@@ -314,6 +335,17 @@ described in [Direction of Rotation](#direction-of-rotation).
 | `cw` | Forward rotation. |
 | `ccw` | Reverse rotation. |
 | No field | Recorded before this field was introduced; forward rotation, as for `cw`. |
+
+The optional `<axis-angle>` field gives the angular position, in degrees, at
+which the rotor is physically attached to the motor. Positive angles are
+prefixed with `p` and negative angles with `m`.
+
+| `<axis-angle>` value | Meaning |
+| --- | --- |
+| `0deg` | 0° |
+| `p30deg`, `p60deg`, `p90deg` | +30°, +60°, +90° |
+| `m30deg`, `m60deg`, `m90deg` | −30°, −60°, −90° |
+| No field | The rotor was attached at a random, undocumented position. |
 
 The optional `<rotor-start>` field indicates whether the recording starts at
 the reference rotor position. It is described in
