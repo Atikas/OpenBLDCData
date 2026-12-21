@@ -171,7 +171,7 @@ The main hardware components are:
 | Motor driver | [BD10LR BLDC](<BLD-120A updated(BD10LR).pdf>) |
 | Motor under test (MUT), units 1–3 | [STEPPEROLINE BLDC Motor 57BYA54-24-01](<57BYA54-24-01.pdf>) |
 | Motor under test (MUT), unit 4 | [STEPPERONLINE BLDC Motor 57BLY54-24-01](<57BLY54-24-01.pdf>) |
-| Load | Hysteresis Brake AHB-05M |
+| Load | [Beijing Haibohua Hysteresis Brake AHB-05M-L](<AHB-05M.pdf>) |
 | Battery supply | NP-12-1.2Ah lead-acid battery, 2x in series |
 | Laboratory power supply | UNIT-T UTP3305 |
 
