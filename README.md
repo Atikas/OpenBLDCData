@@ -343,8 +343,8 @@ prefixed with `p` and negative angles with `m`.
 | `<axis-angle>` value | Meaning |
 | --- | --- |
 | `0deg` | 0° |
-| `p30deg`, `p60deg`, `p90deg` | +30°, +60°, +90° |
-| `m30deg`, `m60deg`, `m90deg` | −30°, −60°, −90° |
+| `p15deg`, `p30deg`, `p60deg`, `p75deg`, `p90deg` | +15°, +30°, +60°, +75°, +90° |
+| `m15deg`, `m30deg`, `m60deg`, `m75deg`, `m90deg` | −15°, −30°, −60°, −75°, −90° |
 | No field | The rotor was attached at a random, undocumented position. |
 
 The optional `<rotor-start>` field indicates whether the recording starts at
