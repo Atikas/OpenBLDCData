@@ -156,8 +156,8 @@ The main hardware components are:
 | Component | Model / description |
 | --- | --- |
 | Motor driver | [BD10LR BLDC](<BLD-120A updated(BD10LR).pdf>) |
-| Motor under test (MUT), units 1–3 | [STEPPERONLINE BLDC Motor 57BYA54-24-01](<57BYA54-24-01.pdf>) |
-| Motor under test (MUT), unit 4 | [STEPPERONLINE BLDC Motor 57BLY54-24-01](<57BLY54-24-01.pdf>) |
+| Motor under test (MUT), units 0–3 | [STEPPERONLINE BLDC Motor 57BYA54-24-01](<57BYA54-24-01.pdf>) |
+| Motor under test (MUT), units 4–7 | [STEPPERONLINE BLDC Motor 57BLY54-24-01](<57BLY54-24-01.pdf>) |
 | Motor under test (MUT), unit 8 | [STEPPERONLINE BLDC Motor 57BYA74-24-01](https://files.omc-stepperonline.com/57BYA74-24-01.pdf) |
 | Load | [Beijing Haibohua Hysteresis Brake AHB-05M-L](<AHB-05M.pdf>) |
 | Battery supply | NP-12-1.2Ah lead-acid battery, 2x in series |
@@ -165,12 +165,12 @@ The main hardware components are:
 
 ### MUT Parameters
 
-Units 1–3 use the STEPPERONLINE 57BYA54-24-01, unit 4 uses the 57BLY54-24-01,
+Units 0–3 use the STEPPERONLINE 57BYA54-24-01, units 4–7 use the 57BLY54-24-01,
 and unit 8 uses the 57BYA74-24-01. All three models have a ⌀57 mm frame and
-a ⌀8 × 21 mm shaft. The motor body is 53.5 mm long on units 1–4 and 73.5 mm
+a ⌀8 × 21 mm shaft. The motor body is 53.5 mm long on units 0–7 and 73.5 mm
 long on unit 8.
 
-| Parameter | 57BYA54-24-01 (units 1–3) | 57BLY54-24-01 (unit 4) | 57BYA74-24-01 (unit 8) |
+| Parameter | 57BYA54-24-01 (units 0–3) | 57BLY54-24-01 (units 4–7) | 57BYA74-24-01 (unit 8) |
 | --- | --- | --- | --- |
 | Phase | 3 | 3 | 3 |
 | Poles | 4 | 4 | 4 |
@@ -267,8 +267,12 @@ motor unit and the experiment number.
 The first digit(s) indicate the motor unit, and the last digit indicates the
 experiment number with same conditions. For example, `10` means motor 1, 
 experiment 1; `25` means motor 2, experiment 6. The fault conditions were kept 
-identical across motor units `1`, `2`, and `3`. IDs beginning with `4` identify
-the 57BLY54-24-01, and IDs beginning with `8` identify the 57BYA74-24-01
+identical across motor units `1`, `2`, and `3`.
+
+IDs beginning with `0`, `1`, `2`, or `3` identify the 57BYA54-24-01
+(for example, `healthy03`). IDs beginning with `4`, `5`, `6`,
+or `7` identify the 57BLY54-24-01 (for example, `healthy72`).
+IDs beginning with `8` identify the 57BYA74-24-01
 (for example, `healthy82`). See [MUT Parameters](#mut-parameters).
 The same faulty 608ZZ front bearing, the same faulty 606ZZ rear bearing, and the
 same 2.5° angular misalignment setup were used for each motor.
