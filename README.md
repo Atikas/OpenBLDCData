@@ -1,5 +1,7 @@
 # Open BLDC Motor Test-Bench Dataset for Vibration and Current Analysis
 
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy_Me_a_Coffee-FFDD00?style=flat&logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/atikas)
+
 ## Introduction
 
 ### Motivation and Scope
@@ -169,34 +171,35 @@ The main hardware components are:
 | Component | Model / description |
 | --- | --- |
 | Motor driver | [BD10LR BLDC](<BLD-120A updated(BD10LR).pdf>) |
-| Motor under test (MUT), units 1–3 | [STEPPEROLINE BLDC Motor 57BYA54-24-01](<57BYA54-24-01.pdf>) |
+| Motor under test (MUT), units 1–3 | [STEPPERONLINE BLDC Motor 57BYA54-24-01](<57BYA54-24-01.pdf>) |
 | Motor under test (MUT), unit 4 | [STEPPERONLINE BLDC Motor 57BLY54-24-01](<57BLY54-24-01.pdf>) |
+| Motor under test (MUT), unit 8 | [STEPPERONLINE BLDC Motor 57BYA74-24-01](https://files.omc-stepperonline.com/57BYA74-24-01.pdf) |
 | Load | [Beijing Haibohua Hysteresis Brake AHB-05M-L](<AHB-05M.pdf>) |
 | Battery supply | NP-12-1.2Ah lead-acid battery, 2x in series |
 | Laboratory power supply | UNIT-T UTP3305 |
 
 ### MUT Parameters
 
-Motor units 1, 2 and 3 are STEPPERONLINE BLDC Motor 57BYA54-24-01. Motor unit
-4 is STEPPERONLINE BLDC Motor 57BLY54-24-01. Both models have the same housing
-(⌀57 mm frame, 53.5 mm body, ⌀8 × 21 mm shaft, same flange), but they are
-different models with different windings and nominal parameters:
+Units 1–3 use the STEPPERONLINE 57BYA54-24-01, unit 4 uses the 57BLY54-24-01,
+and unit 8 uses the 57BYA74-24-01. All three models have a ⌀57 mm frame and
+a ⌀8 × 21 mm shaft. The motor body is 53.5 mm long on units 1–4 and 73.5 mm
+long on unit 8.
 
-| Parameter | 57BYA54-24-01 (units 1–3) | 57BLY54-24-01 (unit 4) |
-| --- | --- | --- |
-| Phase | 3 | 3 |
-| Poles | 4 | 4 |
-| Rated voltage | 24 V | 24 V |
-| Rated torque | 0.16 Nm | 0.16 Nm |
-| Rated power | 50 W | 67 W |
-| Rated speed | 3000 +/- 10% rpm | 4000 +/- 10% rpm |
-| Rated current | 2.90 A | 4.1 +/- 10% A |
-| No-load speed | 3800 +/- 10% rpm | 5100 +/- 10% rpm* |
-| Resistance per phase | 1.02 +/- 10% Ohms | 0.60 +/- 10% Ohms (25 °C) |
-| Inductance per phase | 2.61 +/- 20% mH | 1.40 +/- 20% mH (1 kHz) |
-| Back EMF constant | 4.50 +/- 5% V/krpm | 3.2 V/krpm |
-| Winding connection (datasheet drawing) | Delta | Star |
-| Shaft | ⌀8 mm with a 7.5 mm flat | ⌀8 mm round |
+| Parameter | 57BYA54-24-01 (units 1–3) | 57BLY54-24-01 (unit 4) | 57BYA74-24-01 (unit 8) |
+| --- | --- | --- | --- |
+| Phase | 3 | 3 | 3 |
+| Poles | 4 | 4 | 4 |
+| Rated voltage | 24 V | 24 V | 24 V |
+| Rated torque | 0.16 Nm | 0.16 Nm | 0.32 Nm |
+| Rated power | 50 W | 67 W | 101 W |
+| Rated speed | 3000 +/- 10% rpm | 4000 +/- 10% rpm | 3000 +/- 10% rpm |
+| Rated current | 2.90 A | 4.1 +/- 10% A | 5.70 A |
+| No-load speed | 3800 +/- 10% rpm | 5100 +/- 10% rpm* | 3650 +/- 10% rpm |
+| Resistance per phase | 1.02 +/- 10% Ohms | 0.60 +/- 10% Ohms (25 °C) | 0.43 +/- 10% Ohms (25 °C) |
+| Inductance per phase | 2.61 +/- 20% mH | 1.40 +/- 20% mH (1 kHz) | 1.18 +/- 20% mH (1 kHz) |
+| Back EMF constant | 4.50 +/- 5% V/krpm | 3.2 V/krpm | 4.80 +/- 5% V/krpm |
+| Winding connection (datasheet drawing) | Delta | Star | Delta |
+| Shaft | ⌀8 mm with a 7.5 mm flat | ⌀8 mm round | ⌀8 mm with a 7.5 mm flat |
 
 Values for 57BLY54-24-01 are taken from the manufacturer's datasheet
 [`57BLY54-24-01.pdf`](<57BLY54-24-01.pdf>). \*The no-load speed is not given in
@@ -279,9 +282,9 @@ motor unit and the experiment number.
 The first digit(s) indicate the motor unit, and the last digit indicates the
 experiment number with same conditions. For example, `10` means motor 1, 
 experiment 1; `25` means motor 2, experiment 6. The fault conditions were kept 
-identical across motor units `1`, `2`, and `3`. Motor unit `4` is a different
-motor model, 57BLY54-24-01 (see [MUT Parameters](#mut-parameters)); IDs starting
-with `4` therefore belong to this model.
+identical across motor units `1`, `2`, and `3`. IDs beginning with `4` identify
+the 57BLY54-24-01, and IDs beginning with `8` identify the 57BYA74-24-01
+(for example, `healthy82`). See [MUT Parameters](#mut-parameters).
 The same faulty 608ZZ front bearing, the same faulty 606ZZ rear bearing, and the
 same 2.5° angular misalignment setup were used for each motor.
 
@@ -604,9 +607,10 @@ currently included in the dataset, please open a GitHub issue describing the
 data you need. I am open to collaboration and may be able to collect additional
 measurements using this test bench.
 
-<!-- ## Support
+## Support
 
-If you find this dataset useful, you can support my work through
-[Buy Me a Coffee](https://buymeacoffee.com/atikas).
+If you find this dataset useful, consider [supporting the project](https://buymeacoffee.com/atikas).
+Your contribution helps fund additional motors, bearings, test-bench improvements,
+and future dataset releases.
 
-[![Buy Me a Coffee QR code](images/buymeacoffe-code.png)](https://buymeacoffee.com/atikas) -->
+[![Buy Me a Coffee QR code](images/buymeacoffe-code.png)](https://buymeacoffee.com/atikas)
