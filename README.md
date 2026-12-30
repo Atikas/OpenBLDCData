@@ -141,21 +141,6 @@ Electrical measurements were made with an INA226 current and power monitor place
 
 ![INA226 current sensor](images/INA226.png)
 
-
-
-#### UM34C USB Power Meter
-
-The RP2350 acquisition device was powered from a laptop USB port, and its
-current was measured with a UM34C USB power meter. The measured current was
-approximately 0.034 A during this test. This value should be treated as
-indicative rather than fully representative because the microcontroller LCD was
-enabled during the measurement. Measurements with the LCD disabled and firmware
-optimized for current measurement are WIP.
-
-![RP2350 current measurement with UM34C](images/UM34C.jpg)
-
-
-
 ### 3D-Printed Construction Parts
 
 The `3d_prints/` directory contains the STL files used to 3D print the test-bench
@@ -613,4 +598,6 @@ If you find this dataset useful, consider [supporting the project](https://buyme
 Your contribution helps fund additional motors, bearings, test-bench improvements,
 and future dataset releases.
 
-[![Buy Me a Coffee QR code](images/buymeacoffe-code.png)](https://buymeacoffee.com/atikas)
+<a href="https://buymeacoffee.com/atikas">
+  <img src="images/buymeacoffe-code.png" alt="Buy Me a Coffee QR code" width="180" height="180">
+</a>
