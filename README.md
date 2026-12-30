@@ -230,6 +230,18 @@ offset between the motor shaft and the coupled load shaft.
 
 ![Shaft misalignment](images/misalignment.jpg)
 
+#### Loose motor mount
+
+After recording motor 0, the operator found that the motor mounting bolts
+were insufficiently tightened. The looseness was unintentional, and the
+tightening torque is unknown. The recordings originally labeled `healthy02`
+in commit `6b1bae1` are now labeled `loose_mount02`. Exclude these recordings
+from the healthy baseline.
+
+The [loose mount dataset](data/v2/loose_mount02/) contains 104 recordings
+(52 CW and 52 CCW), each paired with a temperature CSV. At 1500 rpm CW,
+a strong vibration peak near 177 Hz appeared at all five fixed brake currents.
+The recordings alone cannot establish whether the loose bolts caused this peak.
 
 ### Data Files
 
@@ -247,6 +259,7 @@ Examples:
 analize_healthy16_ENV_1000rpm_64mA_bat.csv
 analize_healthy33_500rpm_38mA_cw_rs_mait.csv
 analize_healthy33_1000rpm_64mA_ccw_p30deg_rn_mait.csv
+analize_loose_mount02_1500rpm_64mA_cw_0deg_rs_mait.csv
 ```
 
 The `<state>` field identifies the MUT health state. The dataset covers the
@@ -259,6 +272,7 @@ following MUT health states. Per-state file counts and sizes are available in
 | front_ball | 100% | Fault condition associated with the front bearing. |
 | rear_ball | 100% | Fault condition associated with the rear bearing. |
 | misalignment | 100% | Fault condition associated with shaft misalignment. |
+| loose_mount | Supplementary | Insufficiently tightened motor mounting bolts on unit 0. |
 | demag | WIP | Fault condition associated with weakened motor magnets. |
 | brakebearing | 100% | Healthy MUT recorded while the load brake had a degraded bearing. |
 
